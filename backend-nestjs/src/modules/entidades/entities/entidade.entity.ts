@@ -41,6 +41,9 @@ export class Entidade {
   @Column({ length: 20, nullable: true })
   telefone: string;
 
+  @Column({ length: 2, nullable: true, default: 'MZ' })
+  pais: string;
+
   @Column({ length: 255, nullable: true })
   email: string;
 

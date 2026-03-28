@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { 
-  Plus, Search, Filter, Eye, CheckCircle, X, 
+  Search, Filter, Eye, CheckCircle, X, 
   MessageSquare, Download, Calendar, RefreshCw,
   Clock, DollarSign, FileText
 } from 'lucide-react'
@@ -115,20 +115,20 @@ function MyQuotesPage() {
   const getStatusConfig = (status: string) => {
     const configs: Record<string, { bg: string; text: string; label: string; icon: any }> = {
       'ACEITE': { 
-        bg: 'bg-boho-sage/10', 
-        text: 'text-boho-sage', 
+        bg: 'bg-[#10b981]/10', 
+        text: 'text-[#065f46]', 
         label: 'Aceite',
         icon: CheckCircle
       },
       'EM_NEGOCIACAO': { 
-        bg: 'bg-boho-mustard/10', 
-        text: 'text-boho-mustard', 
+        bg: 'bg-[#f59e0b]/10', 
+        text: 'text-[#92400e]', 
         label: 'Em Negociação',
         icon: MessageSquare
       },
       'PENDENTE': { 
-        bg: 'bg-boho-terracotta/10', 
-        text: 'text-boho-terracotta', 
+        bg: 'bg-[#1e3a5f]/10', 
+        text: 'text-[#1e3a5f]', 
         label: 'Pendente',
         icon: Clock
       },
@@ -139,8 +139,8 @@ function MyQuotesPage() {
         icon: X
       },
       'FATURADA': { 
-        bg: 'bg-boho-coffee/10', 
-        text: 'text-boho-coffee', 
+        bg: 'bg-[#0f172a]/10', 
+        text: 'text-[#0f172a]', 
         label: 'Faturada',
         icon: DollarSign
       }
@@ -170,10 +170,10 @@ function MyQuotesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-display font-bold text-boho-coffee mb-1">
+          <h1 className="text-3xl font-bold font-bold text-[#0f172a] mb-1">
             Minhas Cotações
           </h1>
-          <p className="text-boho-brown">
+          <p className="text-[#64748b]">
             Visualize cotações recebidas da empresa e acompanhe negociações
           </p>
         </div>
@@ -184,23 +184,23 @@ function MyQuotesPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-2xl p-4 shadow-boho border border-boho-beige mb-6">
+      <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#e2e8f0] mb-6">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-boho-taupe" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#94a3b8]" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar cotações..."
-              className="w-full pl-12 pr-4 py-3 bg-boho-cream border border-boho-beige rounded-xl text-boho-coffee placeholder:text-boho-taupe focus:outline-none focus:border-boho-terracotta transition-colors"
+              className="w-full pl-12 pr-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#1e3a5f] transition-colors"
             />
           </div>
           <div className="flex gap-3">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-3 bg-boho-cream border border-boho-beige rounded-xl text-boho-coffee focus:outline-none focus:border-boho-terracotta"
+              className="px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl text-[#0f172a] focus:outline-none focus:border-[#1e3a5f]"
             >
               <option value="ALL">Todos os status</option>
               <option value="PENDENTE">Pendente</option>
@@ -209,7 +209,7 @@ function MyQuotesPage() {
               <option value="FATURADA">Faturada</option>
               <option value="REJEITADA">Rejeitada</option>
             </select>
-            <button className="flex items-center gap-2 px-4 py-3 border border-boho-beige hover:border-boho-terracotta rounded-xl text-boho-brown hover:text-boho-terracotta transition-colors">
+            <button className="flex items-center gap-2 px-4 py-3 border border-[#e2e8f0] hover:border-[#1e3a5f] rounded-xl text-[#64748b] hover:text-[#1e3a5f] transition-colors">
               <Filter className="w-5 h-5" />
               <span className="hidden sm:inline">Filtros</span>
             </button>
@@ -220,11 +220,11 @@ function MyQuotesPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
         {[
-          { label: 'Todas', count: MOCK_QUOTES.length, color: 'bg-boho-coffee' },
-          { label: 'Pendentes', count: MOCK_QUOTES.filter(q => q.status === 'PENDENTE').length, color: 'bg-boho-terracotta' },
-          { label: 'Em Negociação', count: MOCK_QUOTES.filter(q => q.status === 'EM_NEGOCIACAO').length, color: 'bg-boho-mustard' },
-          { label: 'Aceites', count: MOCK_QUOTES.filter(q => q.status === 'ACEITE').length, color: 'bg-boho-sage' },
-          { label: 'Faturadas', count: MOCK_QUOTES.filter(q => q.status === 'FATURADA').length, color: 'bg-boho-coffee' },
+          { label: 'Todas', count: MOCK_QUOTES.length, color: 'bg-[#0f172a]' },
+          { label: 'Pendentes', count: MOCK_QUOTES.filter(q => q.status === 'PENDENTE').length, color: 'bg-[#1e3a5f]' },
+          { label: 'Em Negociação', count: MOCK_QUOTES.filter(q => q.status === 'EM_NEGOCIACAO').length, color: 'bg-[#f59e0b]' },
+          { label: 'Aceites', count: MOCK_QUOTES.filter(q => q.status === 'ACEITE').length, color: 'bg-[#10b981]' },
+          { label: 'Faturadas', count: MOCK_QUOTES.filter(q => q.status === 'FATURADA').length, color: 'bg-[#0f172a]' },
         ].map((stat, i) => (
           <button
             key={i}
@@ -232,12 +232,12 @@ function MyQuotesPage() {
             className={`p-4 rounded-xl border transition-all text-left ${
               (stat.label === 'Todas' && statusFilter === 'ALL') || 
               statusFilter === stat.label.toUpperCase().replace(' ', '_')
-                ? 'bg-white border-boho-terracotta shadow-boho'
-                : 'bg-white border-boho-beige hover:border-boho-terracotta'
+                ? 'bg-white border-[#1e3a5f] shadow-sm'
+                : 'bg-white border-[#e2e8f0] hover:border-[#1e3a5f]'
             }`}
           >
-            <p className="text-2xl font-display font-bold text-boho-coffee">{stat.count}</p>
-            <p className="text-sm text-boho-brown">{stat.label}</p>
+            <p className="text-2xl font-bold font-bold text-[#0f172a]">{stat.count}</p>
+            <p className="text-sm text-[#64748b]">{stat.label}</p>
           </button>
         ))}
       </div>
@@ -252,7 +252,7 @@ function MyQuotesPage() {
           return (
             <div 
               key={quote.id}
-              className="bg-white rounded-2xl p-6 shadow-boho border border-boho-beige hover:shadow-boho-lg transition-shadow"
+              className="bg-white rounded-2xl p-6 shadow-sm border border-[#e2e8f0] hover:shadow-sm-lg transition-shadow"
             >
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                 {/* Left - Info */}
@@ -263,7 +263,7 @@ function MyQuotesPage() {
                     </div>
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-3 mb-1">
-                        <span className="font-mono text-sm text-boho-terracotta">{quote.id}</span>
+                        <span className="font-mono text-sm text-[#1e3a5f]">{quote.id}</span>
                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusConfig.bg} ${statusConfig.text}`}>
                           {statusConfig.label}
                         </span>
@@ -273,13 +273,13 @@ function MyQuotesPage() {
                           </span>
                         )}
                       </div>
-                      <h3 className="text-lg font-display font-semibold text-boho-coffee">
+                      <h3 className="text-lg font-bold font-semibold text-[#0f172a]">
                         {quote.description}
                       </h3>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-sm text-boho-brown mb-4">
+                  <div className="flex flex-wrap items-center gap-4 text-sm text-[#64748b] mb-4">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
                       Criada em {new Date(quote.date).toLocaleDateString('pt-MZ')}
@@ -293,10 +293,10 @@ function MyQuotesPage() {
                   </div>
 
                   {/* Items Preview */}
-                  <div className="bg-boho-cream rounded-xl p-4 mb-4">
+                  <div className="bg-[#f8fafc] rounded-xl p-4 mb-4">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="text-boho-taupe">
+                        <tr className="text-[#94a3b8]">
                           <th className="text-left py-2">Descrição</th>
                           <th className="text-center py-2">Qtd</th>
                           <th className="text-right py-2">Preço</th>
@@ -305,7 +305,7 @@ function MyQuotesPage() {
                       </thead>
                       <tbody>
                         {quote.items.map((item, idx) => (
-                          <tr key={idx} className="text-boho-coffee">
+                          <tr key={idx} className="text-[#0f172a]">
                             <td className="py-2">{item.description}</td>
                             <td className="text-center py-2">{item.qty}</td>
                             <td className="text-right py-2 font-mono">
@@ -322,16 +322,16 @@ function MyQuotesPage() {
 
                   {/* Counter Offer Info */}
                   {quote.counterOffer && (
-                    <div className="bg-boho-mustard/10 border border-boho-mustard/20 rounded-xl p-4 mb-4">
-                      <p className="text-sm font-medium text-boho-coffee mb-1">
+                    <div className="bg-[#f59e0b]/10 border border-[#f59e0b]/20 rounded-xl p-4 mb-4">
+                      <p className="text-sm font-medium text-[#0f172a] mb-1">
                         Contra-proposta enviada
                       </p>
-                      <p className="text-sm text-boho-brown">
-                        Valor proposto: <span className="font-mono font-medium text-boho-mustard">
+                      <p className="text-sm text-[#64748b]">
+                        Valor proposto: <span className="font-mono font-medium text-[#92400e]">
                           MZN {quote.counterOffer.proposedAmount.toLocaleString('pt-MZ')}
                         </span>
                       </p>
-                      <p className="text-sm text-boho-brown mt-1">
+                      <p className="text-sm text-[#64748b] mt-1">
                         Motivo: {quote.counterOffer.reason}
                       </p>
                     </div>
@@ -339,7 +339,7 @@ function MyQuotesPage() {
 
                   {/* Invoice Info */}
                   {quote.invoice && (
-                    <div className="flex items-center gap-2 text-sm text-boho-sage">
+                    <div className="flex items-center gap-2 text-sm text-[#065f46]">
                       <DollarSign className="w-4 h-4" />
                       <span>Faturada: <span className="font-mono">{quote.invoice}</span></span>
                     </div>
@@ -348,14 +348,14 @@ function MyQuotesPage() {
 
                 {/* Right - Actions */}
                 <div className="lg:text-right">
-                  <p className="text-3xl font-display font-bold text-boho-coffee mb-4">
+                  <p className="text-3xl font-bold font-bold text-[#0f172a] mb-4">
                     MZN {quote.amount.toLocaleString('pt-MZ')}
                   </p>
                   
                   <div className="flex flex-wrap lg:flex-col gap-2">
                     <button
                       onClick={() => setSelectedQuote(quote)}
-                      className="flex items-center justify-center gap-2 px-4 py-2 text-boho-brown hover:text-boho-coffee hover:bg-boho-sand rounded-lg transition-colors"
+                      className="flex items-center justify-center gap-2 px-4 py-2 text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9] rounded-lg transition-colors"
                     >
                       <Eye className="w-4 h-4" />
                       Ver detalhes
@@ -365,7 +365,7 @@ function MyQuotesPage() {
                       <>
                         <button
                           onClick={() => handleAcceptQuote(quote.id)}
-                          className="flex items-center justify-center gap-2 px-4 py-2 bg-boho-sage hover:bg-boho-olive text-white rounded-lg transition-colors"
+                          className="flex items-center justify-center gap-2 px-4 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-lg transition-colors"
                         >
                           <CheckCircle className="w-4 h-4" />
                           Aceitar
@@ -375,7 +375,7 @@ function MyQuotesPage() {
                             setSelectedQuote(quote)
                             setShowCounterOfferModal(true)
                           }}
-                          className="flex items-center justify-center gap-2 px-4 py-2 bg-boho-mustard hover:bg-boho-coffee text-white rounded-lg transition-colors"
+                          className="flex items-center justify-center gap-2 px-4 py-2 bg-[#f59e0b] hover:bg-[#0f172a] text-white rounded-lg transition-colors"
                         >
                           <RefreshCw className="w-4 h-4" />
                           Contra-proposta
@@ -393,7 +393,7 @@ function MyQuotesPage() {
                     {quote.status === 'EM_NEGOCIACAO' && (
                       <button
                         onClick={() => setSelectedQuote(quote)}
-                        className="flex items-center justify-center gap-2 px-4 py-2 bg-boho-mustard hover:bg-boho-coffee text-white rounded-lg transition-colors"
+                        className="flex items-center justify-center gap-2 px-4 py-2 bg-[#f59e0b] hover:bg-[#0f172a] text-white rounded-lg transition-colors"
                       >
                         <MessageSquare className="w-4 h-4" />
                         Ver negociação
@@ -403,7 +403,7 @@ function MyQuotesPage() {
                     {quote.status === 'ACEITE' && (
                       <Link
                         to="/my-payments"
-                        className="flex items-center justify-center gap-2 px-4 py-2 bg-boho-terracotta hover:bg-boho-coffee text-white rounded-lg transition-colors"
+                        className="flex items-center justify-center gap-2 px-4 py-2 bg-[#1e3a5f] hover:bg-[#0f172a] text-white rounded-lg transition-colors"
                       >
                         <DollarSign className="w-4 h-4" />
                         Efetuar pagamento
@@ -414,12 +414,12 @@ function MyQuotesPage() {
                       <>
                         <Link
                           to="/my-payments"
-                          className="flex items-center justify-center gap-2 px-4 py-2 bg-boho-sage hover:bg-boho-olive text-white rounded-lg transition-colors"
+                          className="flex items-center justify-center gap-2 px-4 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-lg transition-colors"
                         >
                           <CheckCircle className="w-4 h-4" />
                           Pagar agora
                         </Link>
-                        <button className="flex items-center justify-center gap-2 px-4 py-2 text-boho-brown hover:text-boho-coffee hover:bg-boho-sand rounded-lg transition-colors">
+                        <button className="flex items-center justify-center gap-2 px-4 py-2 text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9] rounded-lg transition-colors">
                           <Download className="w-4 h-4" />
                           Baixar proforma
                         </button>
@@ -433,14 +433,14 @@ function MyQuotesPage() {
         })}
 
         {filteredQuotes.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-2xl shadow-boho border border-boho-beige">
-            <div className="w-20 h-20 bg-boho-sand/50 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FileText className="w-10 h-10 text-boho-taupe" />
+          <div className="text-center py-16 bg-white rounded-2xl shadow-sm border border-[#e2e8f0]">
+            <div className="w-20 h-20 bg-[#f1f5f9]/50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <FileText className="w-10 h-10 text-[#94a3b8]" />
             </div>
-            <h3 className="text-xl font-display font-semibold text-boho-coffee mb-2">
+            <h3 className="text-xl font-bold font-semibold text-[#0f172a] mb-2">
               Nenhuma cotação encontrada
             </h3>
-            <p className="text-boho-brown mb-4">
+            <p className="text-[#64748b] mb-4">
               {searchTerm 
                 ? 'Tente ajustar seus filtros de busca'
                 : 'Você ainda não possui cotações recebidas da empresa.'
@@ -460,16 +460,16 @@ function MyQuotesPage() {
       {showCounterOfferModal && selectedQuote && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-2xl">
-            <h3 className="text-xl font-display font-semibold text-boho-coffee mb-2">
+            <h3 className="text-xl font-bold font-semibold text-[#0f172a] mb-2">
               Enviar Contra-proposta
             </h3>
-            <p className="text-boho-brown mb-6">
+            <p className="text-[#64748b] mb-6">
               {selectedQuote.id} - Valor original: MZN {selectedQuote.amount.toLocaleString('pt-MZ')}
             </p>
             
             <div className="space-y-4 mb-6">
               <div>
-                <label className="block text-sm font-medium text-boho-coffee mb-2">
+                <label className="block text-sm font-medium text-[#0f172a] mb-2">
                   Valor Proposto (MZN)
                 </label>
                 <input
@@ -477,11 +477,11 @@ function MyQuotesPage() {
                   value={counterAmount}
                   onChange={(e) => setCounterAmount(e.target.value)}
                   placeholder="Ex: 7500"
-                  className="w-full px-4 py-3 bg-boho-cream border border-boho-beige rounded-xl text-boho-coffee focus:outline-none focus:border-boho-terracotta"
+                  className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl text-[#0f172a] focus:outline-none focus:border-[#1e3a5f]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-coffee mb-2">
+                <label className="block text-sm font-medium text-[#0f172a] mb-2">
                   Motivo (opcional)
                 </label>
                 <textarea
@@ -489,7 +489,7 @@ function MyQuotesPage() {
                   onChange={(e) => setCounterReason(e.target.value)}
                   placeholder="Explique o motivo da contra-proposta..."
                   rows={3}
-                  className="w-full px-4 py-3 bg-boho-cream border border-boho-beige rounded-xl text-boho-coffee focus:outline-none focus:border-boho-terracotta resize-none"
+                  className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl text-[#0f172a] focus:outline-none focus:border-[#1e3a5f] resize-none"
                 />
               </div>
             </div>
@@ -501,14 +501,14 @@ function MyQuotesPage() {
                   setCounterAmount('')
                   setCounterReason('')
                 }}
-                className="flex-1 py-3 border border-boho-beige hover:border-boho-terracotta text-boho-coffee rounded-xl font-medium transition-colors"
+                className="flex-1 py-3 border border-[#e2e8f0] hover:border-[#1e3a5f] text-[#0f172a] rounded-xl font-medium transition-colors"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleCounterOffer}
                 disabled={!counterAmount}
-                className="flex-1 py-3 bg-boho-terracotta hover:bg-boho-coffee disabled:opacity-50 text-white rounded-xl font-medium transition-colors"
+                className="flex-1 py-3 bg-[#1e3a5f] hover:bg-[#0f172a] disabled:opacity-50 text-white rounded-xl font-medium transition-colors"
               >
                 Enviar Proposta
               </button>

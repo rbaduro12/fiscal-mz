@@ -93,68 +93,68 @@ function StockPage() {
   const stockZero = resumo?.filter(item => item.stockAtual === 0).length || 0
   
   const getStockStatus = (atual: number, minimo: number) => {
-    if (atual === 0) return { label: 'Sem Stock', color: 'bg-red-100 text-red-700 border-red-200' }
-    if (atual <= minimo) return { label: 'Crítico', color: 'bg-orange-100 text-orange-700 border-orange-200' }
-    if (atual <= minimo * 2) return { label: 'Baixo', color: 'bg-yellow-100 text-yellow-700 border-yellow-200' }
-    return { label: 'Normal', color: 'bg-green-100 text-green-700 border-green-200' }
+    if (atual === 0) return { label: 'Sem Stock', color: 'bg-[#fee2e2] text-[#991b1b] border-[#fecaca]' }
+    if (atual <= minimo) return { label: 'Crítico', color: 'bg-[#fee2e2] text-[#991b1b] border-[#fecaca]' }
+    if (atual <= minimo * 2) return { label: 'Baixo', color: 'bg-[#fef3c7] text-[#92400e] border-[#fde68a]' }
+    return { label: 'Normal', color: 'bg-[#d1fae5] text-[#065f46] border-[#a7f3d0]' }
   }
   
   return (
-    <div className="p-8">
+    <div className="p-8 bg-[#f8fafc] min-h-screen">
       <div className="mb-8">
-        <h1 className="text-3xl font-display font-bold text-boho-coffee mb-2">
+        <h1 className="text-3xl font-bold text-[#0f172a] mb-2">
           Gestão de Stock
         </h1>
-        <p className="text-boho-brown">
+        <p className="text-[#64748b]">
           Controle de inventário e movimentações
         </p>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div className="bg-white p-6 rounded-2xl border border-boho-beige shadow-sm">
+        <div className="bg-white p-6 rounded-xl border border-[#e2e8f0] shadow-sm">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-boho-sage/20 rounded-xl flex items-center justify-center">
-              <Archive className="w-6 h-6 text-boho-sage" />
+            <div className="w-12 h-12 bg-[#dbeafe] rounded-xl flex items-center justify-center">
+              <Archive className="w-6 h-6 text-[#1e3a5f]" />
             </div>
             <div>
-              <p className="text-sm text-boho-brown">Total de Artigos</p>
-              <p className="text-2xl font-bold text-boho-coffee">{totalArtigos}</p>
+              <p className="text-sm text-[#64748b]">Total de Artigos</p>
+              <p className="text-2xl font-bold text-[#0f172a]">{totalArtigos}</p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl border border-boho-beige shadow-sm">
+        <div className="bg-white p-6 rounded-xl border border-[#e2e8f0] shadow-sm">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-boho-terracotta/20 rounded-xl flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-boho-terracotta" />
+            <div className="w-12 h-12 bg-[#dbeafe] rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-6 h-6 text-[#1e3a5f]" />
             </div>
             <div>
-              <p className="text-sm text-boho-brown">Valor Total</p>
-              <p className="text-2xl font-bold text-boho-coffee">{formatCurrency(totalValor)}</p>
+              <p className="text-sm text-[#64748b]">Valor Total</p>
+              <p className="text-2xl font-bold text-[#0f172a]">{formatCurrency(totalValor)}</p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl border border-boho-beige shadow-sm">
+        <div className="bg-white p-6 rounded-xl border border-[#e2e8f0] shadow-sm">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
-              <AlertTriangle className="w-6 h-6 text-orange-600" />
+            <div className="w-12 h-12 bg-[#fef3c7] rounded-xl flex items-center justify-center">
+              <AlertTriangle className="w-6 h-6 text-[#92400e]" />
             </div>
             <div>
-              <p className="text-sm text-boho-brown">Alertas</p>
-              <p className="text-2xl font-bold text-orange-600">{totalAlertas}</p>
+              <p className="text-sm text-[#64748b]">Alertas</p>
+              <p className="text-2xl font-bold text-[#92400e]">{totalAlertas}</p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl border border-boho-beige shadow-sm">
+        <div className="bg-white p-6 rounded-xl border border-[#e2e8f0] shadow-sm">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
-              <Package className="w-6 h-6 text-red-600" />
+            <div className="w-12 h-12 bg-[#fee2e2] rounded-xl flex items-center justify-center">
+              <Package className="w-6 h-6 text-[#991b1b]" />
             </div>
             <div>
-              <p className="text-sm text-boho-brown">Sem Stock</p>
-              <p className="text-2xl font-bold text-red-600">{stockZero}</p>
+              <p className="text-sm text-[#64748b]">Sem Stock</p>
+              <p className="text-2xl font-bold text-[#991b1b]">{stockZero}</p>
             </div>
           </div>
         </div>
@@ -163,21 +163,21 @@ function StockPage() {
       <div className="flex flex-wrap gap-4 mb-6">
         <button
           onClick={() => setShowModal('entrada')}
-          className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl font-medium transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-xl font-medium transition-colors"
         >
           <ArrowDownLeft size={20} />
           Entrada de Stock
         </button>
         <button
           onClick={() => setShowModal('saida')}
-          className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-medium transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#f59e0b] hover:bg-[#d97706] text-white rounded-xl font-medium transition-colors"
         >
           <ArrowUpRight size={20} />
           Saída de Stock
         </button>
         <button
           onClick={() => setShowModal('ajuste')}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-[#1e3a5f] hover:bg-[#152a45] text-white rounded-xl font-medium transition-colors"
         >
           <RefreshCw size={20} />
           Ajuste de Stock
@@ -186,25 +186,25 @@ function StockPage() {
         <div className="flex-1" />
         
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-boho-taupe" size={20} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8]" size={20} />
           <input
             type="text"
             placeholder="Pesquisar artigo..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10 pr-4 py-2 bg-white border border-boho-beige rounded-xl text-boho-coffee focus:outline-none focus:ring-2 focus:ring-boho-accent/50 w-64"
+            className="pl-10 pr-4 py-2 bg-white border border-[#e2e8f0] rounded-xl text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 w-64"
           />
         </div>
       </div>
       
-      <div className="bg-white rounded-2xl border border-boho-beige shadow-sm overflow-hidden">
-        <div className="flex border-b border-boho-beige">
+      <div className="bg-white rounded-xl border border-[#e2e8f0] shadow-sm overflow-hidden">
+        <div className="flex border-b border-[#e2e8f0]">
           <button
             onClick={() => setActiveTab('resumo')}
             className={`px-6 py-4 font-medium transition-colors ${
               activeTab === 'resumo' 
-                ? 'text-boho-terracotta border-b-2 border-boho-terracotta' 
-                : 'text-boho-brown hover:text-boho-coffee'
+                ? 'text-[#1e3a5f] border-b-2 border-[#1e3a5f]' 
+                : 'text-[#64748b] hover:text-[#0f172a]'
             }`}
           >
             <Package className="inline-block w-4 h-4 mr-2" />
@@ -214,14 +214,14 @@ function StockPage() {
             onClick={() => setActiveTab('alertas')}
             className={`px-6 py-4 font-medium transition-colors ${
               activeTab === 'alertas' 
-                ? 'text-boho-terracotta border-b-2 border-boho-terracotta' 
-                : 'text-boho-brown hover:text-boho-coffee'
+                ? 'text-[#1e3a5f] border-b-2 border-[#1e3a5f]' 
+                : 'text-[#64748b] hover:text-[#0f172a]'
             }`}
           >
             <AlertTriangle className="inline-block w-4 h-4 mr-2" />
             Alertas
             {totalAlertas > 0 && (
-              <span className="ml-2 px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
+              <span className="ml-2 px-2 py-0.5 bg-[#991b1b] text-white text-xs rounded-full">
                 {totalAlertas}
               </span>
             )}
@@ -233,27 +233,27 @@ function StockPage() {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-boho-beige">
-                    <th className="text-left py-3 px-4 font-semibold text-boho-coffee">Código</th>
-                    <th className="text-left py-3 px-4 font-semibold text-boho-coffee">Descrição</th>
-                    <th className="text-center py-3 px-4 font-semibold text-boho-coffee">Stock Atual</th>
-                    <th className="text-center py-3 px-4 font-semibold text-boho-coffee">Mínimo</th>
-                    <th className="text-right py-3 px-4 font-semibold text-boho-coffee">Valor Total</th>
-                    <th className="text-center py-3 px-4 font-semibold text-boho-coffee">Status</th>
-                    <th className="text-center py-3 px-4 font-semibold text-boho-coffee">Ações</th>
+                  <tr className="border-b border-[#e2e8f0]">
+                    <th className="text-left py-3 px-4 font-semibold text-[#0f172a]">Código</th>
+                    <th className="text-left py-3 px-4 font-semibold text-[#0f172a]">Descrição</th>
+                    <th className="text-center py-3 px-4 font-semibold text-[#0f172a]">Stock Atual</th>
+                    <th className="text-center py-3 px-4 font-semibold text-[#0f172a]">Mínimo</th>
+                    <th className="text-right py-3 px-4 font-semibold text-[#0f172a]">Valor Total</th>
+                    <th className="text-center py-3 px-4 font-semibold text-[#0f172a]">Status</th>
+                    <th className="text-center py-3 px-4 font-semibold text-[#0f172a]">Ações</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loadingResumo ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-boho-brown">
+                      <td colSpan={7} className="py-8 text-center text-[#64748b]">
                         <RefreshCw className="inline-block w-6 h-6 animate-spin mr-2" />
                         Carregando...
                       </td>
                     </tr>
                   ) : filteredResumo.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-boho-brown">
+                      <td colSpan={7} className="py-8 text-center text-[#64748b]">
                         Nenhum artigo encontrado
                       </td>
                     </tr>
@@ -261,18 +261,18 @@ function StockPage() {
                     filteredResumo.map((item) => {
                       const status = getStockStatus(item.stockAtual, item.stockMinimo)
                       return (
-                        <tr key={item.artigoId} className="border-b border-boho-beige/50 hover:bg-boho-cream/50">
-                          <td className="py-3 px-4 text-boho-coffee font-medium">{item.codigo}</td>
-                          <td className="py-3 px-4 text-boho-brown">{item.descricao}</td>
+                        <tr key={item.artigoId} className="border-b border-[#e2e8f0]/50 hover:bg-[#f8fafc]">
+                          <td className="py-3 px-4 text-[#0f172a] font-medium">{item.codigo}</td>
+                          <td className="py-3 px-4 text-[#64748b]">{item.descricao}</td>
                           <td className="py-3 px-4 text-center">
                             <span className={`font-bold ${
-                              item.stockAtual <= item.stockMinimo ? 'text-red-600' : 'text-boho-coffee'
+                              item.stockAtual <= item.stockMinimo ? 'text-[#991b1b]' : 'text-[#0f172a]'
                             }`}>
                               {item.stockAtual}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-center text-boho-brown">{item.stockMinimo}</td>
-                          <td className="py-3 px-4 text-right font-medium text-boho-coffee">
+                          <td className="py-3 px-4 text-center text-[#64748b]">{item.stockMinimo}</td>
+                          <td className="py-3 px-4 text-right font-medium text-[#0f172a]">
                             {formatCurrency(item.valorTotal)}
                           </td>
                           <td className="py-3 px-4 text-center">
@@ -287,7 +287,7 @@ function StockPage() {
                                   setFormData({ ...formData, artigoId: item.artigoId })
                                   setShowModal('entrada')
                                 }}
-                                className="p-1.5 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                                className="p-1.5 text-[#10b981] hover:bg-[#d1fae5] rounded-lg transition-colors"
                                 title="Entrada"
                               >
                                 <ArrowDownLeft size={18} />
@@ -297,7 +297,7 @@ function StockPage() {
                                   setFormData({ ...formData, artigoId: item.artigoId })
                                   setShowModal('saida')
                                 }}
-                                className="p-1.5 text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
+                                className="p-1.5 text-[#f59e0b] hover:bg-[#fef3c7] rounded-lg transition-colors"
                                 title="Saída"
                               >
                                 <ArrowUpRight size={18} />
@@ -307,7 +307,7 @@ function StockPage() {
                                   setFormData({ ...formData, artigoId: item.artigoId })
                                   setShowModal('ajuste')
                                 }}
-                                className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                                className="p-1.5 text-[#1e3a5f] hover:bg-[#dbeafe] rounded-lg transition-colors"
                                 title="Ajuste"
                               >
                                 <RefreshCw size={18} />
@@ -326,31 +326,31 @@ function StockPage() {
           {activeTab === 'alertas' && (
             <div className="space-y-4">
               {loadingAlertas ? (
-                <div className="py-8 text-center text-boho-brown">
+                <div className="py-8 text-center text-[#64748b]">
                   <RefreshCw className="inline-block w-6 h-6 animate-spin mr-2" />
                   Carregando...
                 </div>
               ) : alertas?.length === 0 ? (
                 <div className="text-center py-12">
-                  <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                  <h3 className="text-lg font-medium text-boho-coffee mb-2">Sem Alertas</h3>
-                  <p className="text-boho-brown">Todos os artigos têm stock adequado</p>
+                  <CheckCircle2 className="w-16 h-16 text-[#10b981] mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-[#0f172a] mb-2">Sem Alertas</h3>
+                  <p className="text-[#64748b]">Todos os artigos têm stock adequado</p>
                 </div>
               ) : (
                 alertas?.map((alerta) => (
-                  <div key={alerta.artigoId} className="flex items-center gap-4 p-4 bg-orange-50 border border-orange-200 rounded-xl">
-                    <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <AlertCircle className="w-6 h-6 text-orange-600" />
+                  <div key={alerta.artigoId} className="flex items-center gap-4 p-4 bg-[#fef3c7] border border-[#fde68a] rounded-xl">
+                    <div className="w-12 h-12 bg-[#fde68a] rounded-xl flex items-center justify-center flex-shrink-0">
+                      <AlertCircle className="w-6 h-6 text-[#92400e]" />
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-medium text-boho-coffee">{alerta.descricao}</h4>
-                      <p className="text-sm text-boho-brown">Código: {alerta.codigo}</p>
+                      <h4 className="font-medium text-[#0f172a]">{alerta.descricao}</h4>
+                      <p className="text-sm text-[#64748b]">Código: {alerta.codigo}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-boho-brown">
-                        Stock Atual: <span className="font-bold text-red-600">{alerta.stockAtual}</span>
+                      <p className="text-sm text-[#64748b]">
+                        Stock Atual: <span className="font-bold text-[#991b1b]">{alerta.stockAtual}</span>
                       </p>
-                      <p className="text-sm text-boho-brown">
+                      <p className="text-sm text-[#64748b]">
                         Mínimo: {alerta.stockMinimo}
                       </p>
                     </div>
@@ -359,7 +359,7 @@ function StockPage() {
                         setFormData({ ...formData, artigoId: alerta.artigoId })
                         setShowModal('entrada')
                       }}
-                      className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-medium transition-colors"
+                      className="px-4 py-2 bg-[#f59e0b] hover:bg-[#d97706] text-white rounded-xl font-medium transition-colors"
                     >
                       Repor Stock
                     </button>
@@ -373,18 +373,18 @@ function StockPage() {
       
       {showModal === 'entrada' && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-            <h3 className="text-xl font-bold text-boho-coffee mb-4 flex items-center gap-2">
-              <ArrowDownLeft className="text-green-600" />
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 className="text-xl font-bold text-[#0f172a] mb-4 flex items-center gap-2">
+              <ArrowDownLeft className="text-[#10b981]" />
               Entrada de Stock
             </h3>
             <form onSubmit={handleEntrada} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Produto</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Produto</label>
                 <select
                   value={formData.artigoId}
                   onChange={(e) => setFormData({ ...formData, artigoId: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   required
                 >
                   <option value="">Selecione um produto</option>
@@ -396,32 +396,32 @@ function StockPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Quantidade</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Quantidade</label>
                 <input
                   type="number"
                   min={1}
                   value={formData.quantidade}
                   onChange={(e) => setFormData({ ...formData, quantidade: parseInt(e.target.value) || 0 })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Referência (opcional)</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Referência (opcional)</label>
                 <input
                   type="text"
                   value={formData.referencia}
                   onChange={(e) => setFormData({ ...formData, referencia: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   placeholder="Ex: NF-001"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Observações</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Observações</label>
                 <textarea
                   value={formData.observacoes}
                   onChange={(e) => setFormData({ ...formData, observacoes: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   rows={3}
                 />
               </div>
@@ -429,14 +429,14 @@ function StockPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(null)}
-                  className="flex-1 px-4 py-2 border border-boho-beige text-boho-brown rounded-xl hover:bg-boho-cream transition-colors"
+                  className="flex-1 px-4 py-2 border border-[#e2e8f0] text-[#64748b] rounded-xl hover:bg-[#f8fafc] transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={entradaMutation.isPending}
-                  className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl font-medium transition-colors disabled:opacity-50"
+                  className="flex-1 px-4 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-xl font-medium transition-colors disabled:opacity-50"
                 >
                   {entradaMutation.isPending ? 'Processando...' : 'Confirmar Entrada'}
                 </button>
@@ -448,18 +448,18 @@ function StockPage() {
       
       {showModal === 'saida' && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-            <h3 className="text-xl font-bold text-boho-coffee mb-4 flex items-center gap-2">
-              <ArrowUpRight className="text-orange-600" />
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 className="text-xl font-bold text-[#0f172a] mb-4 flex items-center gap-2">
+              <ArrowUpRight className="text-[#f59e0b]" />
               Saída de Stock
             </h3>
             <form onSubmit={handleSaida} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Produto</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Produto</label>
                 <select
                   value={formData.artigoId}
                   onChange={(e) => setFormData({ ...formData, artigoId: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   required
                 >
                   <option value="">Selecione um produto</option>
@@ -471,32 +471,32 @@ function StockPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Quantidade</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Quantidade</label>
                 <input
                   type="number"
                   min={1}
                   value={formData.quantidade}
                   onChange={(e) => setFormData({ ...formData, quantidade: parseInt(e.target.value) || 0 })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Referência (opcional)</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Referência (opcional)</label>
                 <input
                   type="text"
                   value={formData.referencia}
                   onChange={(e) => setFormData({ ...formData, referencia: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   placeholder="Ex: FT-001"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Observações</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Observações</label>
                 <textarea
                   value={formData.observacoes}
                   onChange={(e) => setFormData({ ...formData, observacoes: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   rows={3}
                 />
               </div>
@@ -504,14 +504,14 @@ function StockPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(null)}
-                  className="flex-1 px-4 py-2 border border-boho-beige text-boho-brown rounded-xl hover:bg-boho-cream transition-colors"
+                  className="flex-1 px-4 py-2 border border-[#e2e8f0] text-[#64748b] rounded-xl hover:bg-[#f8fafc] transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={saidaMutation.isPending}
-                  className="flex-1 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-medium transition-colors disabled:opacity-50"
+                  className="flex-1 px-4 py-2 bg-[#f59e0b] hover:bg-[#d97706] text-white rounded-xl font-medium transition-colors disabled:opacity-50"
                 >
                   {saidaMutation.isPending ? 'Processando...' : 'Confirmar Saída'}
                 </button>
@@ -523,18 +523,18 @@ function StockPage() {
       
       {showModal === 'ajuste' && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-            <h3 className="text-xl font-bold text-boho-coffee mb-4 flex items-center gap-2">
-              <RefreshCw className="text-blue-600" />
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 className="text-xl font-bold text-[#0f172a] mb-4 flex items-center gap-2">
+              <RefreshCw className="text-[#1e3a5f]" />
               Ajuste de Stock
             </h3>
             <form onSubmit={handleAjuste} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Produto</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Produto</label>
                 <select
                   value={formData.artigoId}
                   onChange={(e) => setFormData({ ...formData, artigoId: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   required
                 >
                   <option value="">Selecione um produto</option>
@@ -546,22 +546,22 @@ function StockPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Quantidade Real (Contagem Física)</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Quantidade Real (Contagem Física)</label>
                 <input
                   type="number"
                   min={0}
                   value={formData.quantidadeReal}
                   onChange={(e) => setFormData({ ...formData, quantidadeReal: parseInt(e.target.value) || 0 })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-boho-brown mb-1">Motivo do Ajuste</label>
+                <label className="block text-sm font-medium text-[#64748b] mb-1">Motivo do Ajuste</label>
                 <select
                   value={formData.motivo}
                   onChange={(e) => setFormData({ ...formData, motivo: e.target.value })}
-                  className="w-full px-4 py-2 border border-boho-beige rounded-xl focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="w-full px-4 py-2 border border-[#e2e8f0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 bg-[#f8fafc]"
                   required
                 >
                   <option value="">Selecione o motivo</option>
@@ -576,14 +576,14 @@ function StockPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(null)}
-                  className="flex-1 px-4 py-2 border border-boho-beige text-boho-brown rounded-xl hover:bg-boho-cream transition-colors"
+                  className="flex-1 px-4 py-2 border border-[#e2e8f0] text-[#64748b] rounded-xl hover:bg-[#f8fafc] transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={ajusteMutation.isPending}
-                  className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors disabled:opacity-50"
+                  className="flex-1 px-4 py-2 bg-[#1e3a5f] hover:bg-[#152a45] text-white rounded-xl font-medium transition-colors disabled:opacity-50"
                 >
                   {ajusteMutation.isPending ? 'Processando...' : 'Confirmar Ajuste'}
                 </button>

@@ -73,6 +73,9 @@ export class Artigo {
   @JoinColumn({ name: 'fornecedor_id' })
   fornecedor: Entidade;
 
+  @Column({ default: false, name: 'publico_em_marketplace' })
+  publicoEmMarketplace: boolean;
+
   @Column({ default: true })
   ativo: boolean;
 

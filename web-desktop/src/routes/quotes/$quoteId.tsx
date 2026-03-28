@@ -25,8 +25,10 @@ function QuoteDetailPage() {
     isError,
     error,
     acceptQuote,
+    rejectQuote,
     generateProforma,
     isAccepting,
+    isRejecting,
     isGeneratingProforma,
   } = useQuoteWorkflow(quoteId)
 
@@ -97,9 +99,12 @@ function QuoteDetailPage() {
   }
 
   const handleRejeitar = async (motivo: string) => {
-    // TODO: Implementar rejeição
-    alert('Cotação rejeitada')
-    console.log('Motivo:', motivo)
+    try {
+      await rejectQuote(motivo)
+      alert('Cotação rejeitada com sucesso!')
+    } catch (error: any) {
+      alert(error.message || 'Erro ao rejeitar cotação')
+    }
   }
 
   return (
@@ -156,7 +161,7 @@ function QuoteDetailPage() {
               onRejeitar={handleRejeitar}
               onGerarProforma={handleGerarProforma}
               onIniciarPagamento={handleIniciarPagamento}
-              isLoading={isAccepting || isGeneratingProforma || iniciarPagamento.isPending}
+              isLoading={isAccepting || isRejecting || isGeneratingProforma || iniciarPagamento.isPending}
             />
           </FiscalCard>
 

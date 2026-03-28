@@ -43,6 +43,12 @@ export class EmpresasController {
     return this.service.findOne(user.empresaId);
   }
 
+  @Get('b2b/disponiveis')
+  findB2BPartners(@CurrentUser() user: any): Promise<Empresa[]> {
+    // Lista empresas disponíveis para B2B (excluindo a própria empresa)
+    return this.service.findB2BPartners(user.empresaId);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string): Promise<Empresa> {
     return this.service.findOne(id);

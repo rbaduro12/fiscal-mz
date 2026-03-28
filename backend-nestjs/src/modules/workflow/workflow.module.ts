@@ -10,12 +10,14 @@ import { WorkflowIntegracaoService } from './services/workflow-integracao.servic
 import { WorkflowController } from './controllers/workflow.controller';
 import { StockModule } from '../stock/stock.module';
 import { NotificacoesModule } from '../notificacoes/notificacoes.module';
+import { FiscalModule } from '../fiscal/fiscal.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([Documento, LinhaDocumento, Entidade, Artigo, Notificacao]),
     StockModule,
     NotificacoesModule,
+    FiscalModule,
   ],
   providers: [DocumentoWorkflowService, WorkflowIntegracaoService],
   controllers: [WorkflowController],

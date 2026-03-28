@@ -84,6 +84,18 @@ export class Empresa {
   @Column({ default: 30, name: 'prazo_pagamento_dias' })
   prazoPagamentoDias: number;
 
+  // ==========================================
+  // MARKETPLACE & B2B
+  // ==========================================
+  @Column({ default: false, name: 'marketplace_visivel' })
+  marketplaceVisivel: boolean;
+
+  @Column({ length: 150, nullable: true, name: 'categoria_marketplace' })
+  categoriaMarketplace: string;
+
+  @Column({ type: 'text', nullable: true, name: 'descricao_curta' })
+  descricaoCurta: string;
+
   @Column({ default: true })
   ativo: boolean;
 

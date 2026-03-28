@@ -16,37 +16,84 @@ export async function seedUtilizadores(dataSource: DataSource): Promise<void> {
   }
 
   const utilizadores = [
-    // Admin da ABC Comercial
+    // ============================================
+    // EMPRESA 1: Construções Maputo, Lda (NUIT: 400123456)
+    // ============================================
+    {
+      email: 'admin.maputo@construcoes.co.mz',
+      password: 'Teste@123',
+      nome: 'Carlos Manuel',
+      role: UserRole.ADMIN,
+      empresaNuit: '400123456',
+    },
+    {
+      email: 'contabilista.maputo@construcoes.co.mz',
+      password: 'Teste@123',
+      nome: 'Fernanda Silva',
+      role: UserRole.CONTABILISTA,
+      empresaNuit: '400123456',
+    },
+    {
+      email: 'vendas.maputo@construcoes.co.mz',
+      password: 'Teste@123',
+      nome: 'Roberto Carlos',
+      role: UserRole.VENDEDOR,
+      empresaNuit: '400123456',
+    },
+
+    // ============================================
+    // EMPRESA 2: Tecnologia Sul, SA (NUIT: 500789012)
+    // ============================================
+    {
+      email: 'admin@tecsul.co.mz',
+      password: 'Teste@123',
+      nome: 'Paulo Mendes',
+      role: UserRole.ADMIN,
+      empresaNuit: '500789012',
+    },
+    {
+      email: 'financeiro@tecsul.co.mz',
+      password: 'Teste@123',
+      nome: 'Sandra Lima',
+      role: UserRole.CONTABILISTA,
+      empresaNuit: '500789012',
+    },
+    {
+      email: 'comercial@tecsul.co.mz',
+      password: 'Teste@123',
+      nome: 'Miguel Santos',
+      role: UserRole.VENDEDOR,
+      empresaNuit: '500789012',
+    },
+
+    // ============================================
+    // EMPRESA 3: ABC Comercial, Lda (NUIT: 400987654)
+    // ============================================
     {
       email: 'admin@abc.co.mz',
       password: 'admin123',
       nome: 'Manuel Fernando',
       role: UserRole.ADMIN,
-      empresaNuit: '400123456',
+      empresaNuit: '400987654',
     },
-    // Vendedor da ABC Comercial
     {
       email: 'vendedor@abc.co.mz',
       password: 'vendedor123',
       nome: 'Maria dos Santos',
       role: UserRole.VENDEDOR,
-      empresaNuit: '400123456',
+      empresaNuit: '400987654',
     },
-    // Admin da XYZ Importações
+
+    // ============================================
+    // ADMIN GERAL DO SISTEMA
+    // Acesso global a todas as empresas e configurações
+    // ============================================
     {
-      email: 'admin@xyz.co.mz',
-      password: 'admin123',
-      nome: 'João Pereira',
-      role: UserRole.ADMIN,
-      empresaNuit: '400654321',
-    },
-    // Contabilista da XYZ Importações
-    {
-      email: 'contabilista@xyz.co.mz',
-      password: 'conta123',
-      nome: 'Ana Maria',
-      role: UserRole.CONTABILISTA,
-      empresaNuit: '400654321',
+      email: 'superadmin@sistema.co.mz',
+      password: 'AdminGeral@2024#',
+      nome: 'Super Administrador',
+      role: UserRole.ADMIN, // ADMIN com permissões especiais via código
+      empresaNuit: '400123456', // Empresa base (mas pode ver todas)
     },
   ];
 

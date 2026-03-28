@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { NotificacoesService } from './services/notificacoes.service';
+import { SmsService } from './services/sms.service';
 import { NotificacoesController } from './controllers/notificacoes.controller';
 import { NotificacoesGateway } from './gateways/notificacoes.gateway';
 import { Notificacao } from './entities/notificacao.entity';
@@ -19,8 +20,8 @@ import { Notificacao } from './entities/notificacao.entity';
       }),
     }),
   ],
-  providers: [NotificacoesService, NotificacoesGateway],
+  providers: [NotificacoesService, SmsService, NotificacoesGateway],
   controllers: [NotificacoesController],
-  exports: [NotificacoesService, NotificacoesGateway],
+  exports: [NotificacoesService, SmsService, NotificacoesGateway],
 })
 export class NotificacoesModule {}

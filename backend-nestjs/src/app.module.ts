@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
+import { ScheduleModule } from '@nestjs/schedule';
 
 // Entidades
 import { Empresa } from './modules/empresas/entities/empresa.entity';
@@ -34,6 +35,8 @@ import { FiscalModule } from './modules/fiscal/fiscal.module';
 import { EmailModule } from './modules/email/email.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { CotacoesModule } from './modules/cotacoes/cotacoes.module';
+import { CommonModule } from './modules/common/common.module';
+import { MarketplaceModule } from './modules/marketplace/marketplace.module';
 
 @Module({
   imports: [
@@ -42,6 +45,9 @@ import { CotacoesModule } from './modules/cotacoes/cotacoes.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
+    
+    // Scheduler para background jobs (Webhooks, Retries)
+    ScheduleModule.forRoot(),
 
     // TypeORM + PostgreSQL
     TypeOrmModule.forRootAsync({
@@ -99,10 +105,12 @@ import { CotacoesModule } from './modules/cotacoes/cotacoes.module';
     NotificacoesModule,
     WorkflowModule,
     SeedModule,
+    CommonModule,
     FiscalModule,
     EmailModule,
     DashboardModule,
     CotacoesModule,
+    MarketplaceModule,
   ],
 })
 export class AppModule {}

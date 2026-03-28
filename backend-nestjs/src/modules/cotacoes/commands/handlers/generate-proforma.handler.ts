@@ -7,6 +7,8 @@ import { GenerateProformaCommand } from '../impl/generate-proforma.command';
 import { Documento, TipoDocumento, EstadoDocumento } from '../../../documentos/entities/documento.entity';
 import { NotificacoesGateway } from '../../../notificacoes/gateways/notificacoes.gateway';
 import { TipoNotificacao } from '../../../notificacoes/entities/notificacao.entity';
+import { QRCodeFiscalGenerator } from '../../../common/utils/qr-code-fiscal.generator';
+import { Empresa } from '../../../empresas/entities/empresa.entity';
 
 @Injectable()
 export class GenerateProformaHandler {
@@ -17,6 +19,8 @@ export class GenerateProformaHandler {
     private documentoRepo: Repository<Documento>,
     @InjectRepository(EventStore)
     private eventStore: Repository<EventStore>,
+    @InjectRepository(Empresa)
+    private empresaRepo: Repository<Empresa>,
     private dataSource: DataSource,
     private notificacoesGateway: NotificacoesGateway,
   ) {}
@@ -46,8 +50,39 @@ export class GenerateProformaHandler {
     await queryRunner.startTransaction();
 
     try {
+      // Buscar dados da empresa
+      const empresa = await this.empresaRepo.findOne({
+        where: { id: tenantId },
+      });
+
+      if (!empresa) {
+        throw new NotFoundException('Empresa não encontrada');
+      }
+
       // Gerar número da proforma
       const numero = await this.gerarNumeroProforma(tenantId);
+
+      // Gerar hash fiscal
+      const hashFiscal = QRCodeFiscalGenerator.generateHashFiscal(
+        empresa.nuit,
+        numero,
+        new Date(),
+        cotacao.total,
+        cotacao.itens.map(item => ({
+          descricao: item.descricao,
+          quantidade: item.quantidade,
+          preco: item.precoUnitario,
+        }))
+      );
+
+      // Gerar QR Code
+      const qrCodeData = await QRCodeFiscalGenerator.generateQRCodeBase64(
+        empresa.nuit,
+        numero,
+        new Date(),
+        cotacao.total,
+        hashFiscal
+      );
 
       // Criar proforma baseada na cotação
       const proforma = this.documentoRepo.create({
@@ -63,6 +98,9 @@ export class GenerateProformaHandler {
         dataEmissao: new Date(),
         dataVencimento: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000), // 15 dias
         observacoes: `Gerado a partir da cotação ${cotacao.numero}. ${cotacao.observacoes || ''}`,
+        hashFiscal,
+        qrCodeData,
+        codigoValidacao: QRCodeFiscalGenerator.generateSimpleHash(),
       });
 
       const savedProforma = await queryRunner.manager.save(proforma);

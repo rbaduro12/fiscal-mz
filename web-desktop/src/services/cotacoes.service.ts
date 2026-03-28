@@ -1,6 +1,6 @@
 /**
  * Serviço de Cotações - CQRS API
- * Endpoints: /api/v1/quotes
+ * Endpoints: /v1/cotacoes
  */
 import { api } from '@/lib/api'
 
@@ -62,23 +62,38 @@ export interface AceitarCotacaoInput {
   prazoEntrega?: number
 }
 
+// Empresa B2B parceira
+export interface EmpresaB2B {
+  id: string
+  nuit: string
+  nomeFiscal: string
+  nomeComercial?: string
+  email?: string
+  telefone?: string
+}
+
 export const cotacoesService = {
+  // Listar empresas disponíveis para B2B
+  listarEmpresasB2B: async (): Promise<EmpresaB2B[]> => {
+    const { data } = await api.get('/empresas/b2b/disponiveis')
+    return data
+  },
   // Listar cotações enviadas (vendedor)
   listarEnviadas: async (params?: { page?: number; limit?: number }): Promise<Cotacao[]> => {
-    const response = await api.get('/api/v1/quotes/sent', { params })
+    const response = await api.get('/cotacoes/enviadas', { params })
     // Backend retorna { data: Cotacao[], meta: {...} }
     return response.data?.data || []
   },
 
   // Listar cotações recebidas (cliente)
   listarRecebidas: async (params?: { page?: number; limit?: number }): Promise<Cotacao[]> => {
-    const response = await api.get('/api/v1/quotes/received', { params })
+    const response = await api.get('/cotacoes/recebidas', { params })
     return response.data?.data || []
   },
 
   // Obter detalhes de uma cotação
   obter: async (id: string) => {
-    const { data } = await api.get(`/api/v1/quotes/${id}`)
+    const { data } = await api.get(`/cotacoes/${id}`)
     return data
   },
 
@@ -99,25 +114,31 @@ export const cotacoesService = {
         quantidade: item.quantidade,
         precoUnitario: item.precoUnitario,
         desconto: item.desconto || 0,
-        taxaIva: item.taxaIva || 16,
+        taxaIva: item.taxaIva || 17,
       })),
       validadeDias: input.validadeDias || 30,
       observacoes: input.observacoes,
     }
     
-    const { data } = await api.post('/api/v1/quotes', payload, { headers })
+    const { data } = await api.post('/cotacoes', payload, { headers })
     return data
   },
 
   // Aceitar cotação (cliente)
   aceitar: async (id: string, input?: AceitarCotacaoInput) => {
-    const { data } = await api.patch(`/api/v1/quotes/${id}/accept`, input || {})
+    const { data } = await api.patch(`/cotacoes/${id}/aceitar`, input || {})
+    return data
+  },
+
+  // Rejeitar cotação (cliente)
+  rejeitar: async (id: string, motivo: string) => {
+    const { data } = await api.patch(`/cotacoes/${id}/rejeitar`, { motivo })
     return data
   },
 
   // Gerar proforma a partir da cotação
   gerarProforma: async (id: string) => {
-    const { data } = await api.post(`/api/v1/quotes/${id}/proforma`)
+    const { data } = await api.post(`/cotacoes/${id}/proforma`)
     return data
   },
 
@@ -125,7 +146,7 @@ export const cotacoesService = {
   
   // Iniciar pagamento de proforma
   iniciarPagamento: async (proformaId: string, method: 'MPESA' | 'CASH' | 'ESCROW' | 'CARTAO', metadata?: any) => {
-    const { data } = await api.post(`/api/v1/proformas/${proformaId}/pay`, {
+    const { data } = await api.post(`/proformas/${proformaId}/pay`, {
       method,
       metadata,
     })
@@ -136,13 +157,13 @@ export const cotacoesService = {
   
   // Obter saldo da wallet
   obterSaldoWallet: async () => {
-    const { data } = await api.get('/api/v1/wallet/balance')
+    const { data } = await api.get('/wallet/balance')
     return data
   },
 
   // Solicitar levantamento
   solicitarLevantamento: async (amount: number, bankAccount: string) => {
-    const { data } = await api.post('/api/v1/wallet/withdraw', {
+    const { data } = await api.post('/wallet/withdraw', {
       amount,
       bankAccount,
     })

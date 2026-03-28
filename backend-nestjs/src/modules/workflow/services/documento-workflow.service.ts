@@ -1,10 +1,11 @@
-import { Injectable, BadRequestException, NotFoundException, forwardRef, Inject } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException, forwardRef, Inject, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
 import { Documento, TipoDocumento, EstadoDocumento } from '../../documentos/entities/documento.entity';
 import { LinhaDocumento } from '../../documentos/entities/linha-documento.entity';
 import { Notificacao, TipoNotificacao } from '../../notificacoes/entities/notificacao.entity';
 import { WorkflowIntegracaoService } from './workflow-integracao.service';
+import { EmissaoFiscalService } from '../../fiscal/services/emissao-fiscal.service';
 
 // DTOs
 export interface CriarCotacaoDTO {
@@ -29,6 +30,8 @@ export interface DadosPagamentoDTO {
 
 @Injectable()
 export class DocumentoWorkflowService {
+  private readonly logger = new Logger(DocumentoWorkflowService.name);
+
   constructor(
     @InjectRepository(Documento)
     private documentoRepo: Repository<Documento>,
@@ -38,6 +41,7 @@ export class DocumentoWorkflowService {
     private notificacaoRepo: Repository<Notificacao>,
     private dataSource: DataSource,
     private integracaoService: WorkflowIntegracaoService,
+    private emissaoFiscalService: EmissaoFiscalService,
   ) {}
 
   /**
@@ -239,20 +243,25 @@ export class DocumentoWorkflowService {
 
   /**
    * FLUXO 3: Processar Pagamento
-   * Gera Factura + Recibo + Movimenta Stock
+   * Gera Factura + Recibo + Movimenta Stock + Emissão Fiscal
    */
   async processarPagamento(
     proformaId: string,
     dadosPagamento: DadosPagamentoDTO,
     empresaId: string,
   ): Promise<{ factura: Documento; recibo: Documento }> {
+    let facturaSalva: Documento;
+    let reciboSalvo: Documento;
+    let proforma: Documento;
+
+    // === TRANSAÇÃO 1: Processar pagamento, criar factura e recibo ===
     const queryRunner = this.dataSource.createQueryRunner();
     await queryRunner.connect();
     await queryRunner.startTransaction();
 
     try {
       // Buscar proforma
-      const proforma = await this.documentoRepo.findOne({
+      proforma = await this.documentoRepo.findOne({
         where: { id: proformaId, empresaId },
         relations: ['linhas', 'entidade'],
       });
@@ -277,12 +286,12 @@ export class DocumentoWorkflowService {
       proforma.dataPagamento = new Date();
       await queryRunner.manager.save(proforma);
 
-      // Emitir FACTURA FISCAL
+      // Criar FACTURA (como rascunho inicialmente)
       const factura = this.documentoRepo.create({
         empresaId,
         entidadeId: proforma.entidadeId,
         tipo: TipoDocumento.FACTURA,
-        estado: EstadoDocumento.EMITIDA,
+        estado: EstadoDocumento.RASCUNHO,
         documentoOrigemId: proforma.id,
         dataEmissao: new Date(),
         subtotal: proforma.subtotal,
@@ -294,7 +303,7 @@ export class DocumentoWorkflowService {
         entidadeNuit: proforma.entidade?.nuit,
       });
 
-      const facturaSalva = await queryRunner.manager.save(factura);
+      facturaSalva = await queryRunner.manager.save(factura);
 
       // Copiar linhas e movimentar stock
       for (const linha of proforma.linhas) {
@@ -318,12 +327,12 @@ export class DocumentoWorkflowService {
         if (linha.artigoId) {
           await queryRunner.manager.query(
             `SELECT movimentar_stock($1, $2, $3, $4, $5, $6, $7, $8)`,
-            [empresaId, linha.artigoId, facturaSalva.id, 'SAIDA', linha.quantidade, 'FACTURA', facturaSalva.numeroCompleto, dadosPagamento.utilizadorId]
+            [empresaId, linha.artigoId, facturaSalva.id, 'SAIDA', linha.quantidade, 'FACTURA', 'TEMP', dadosPagamento.utilizadorId]
           );
         }
       }
 
-      // Emitir RECIBO
+      // Criar RECIBO
       const recibo = this.documentoRepo.create({
         empresaId,
         entidadeId: proforma.entidadeId,
@@ -334,15 +343,15 @@ export class DocumentoWorkflowService {
         totalPagar: proforma.totalPagar,
       });
 
-      const reciboSalvo = await queryRunner.manager.save(recibo);
+      reciboSalvo = await queryRunner.manager.save(recibo);
 
-      // Notificações
+      // Criar notificações
       await this.criarNotificacao({
         empresaDestinatarioId: empresaId,
         tipo: TipoNotificacao.PAGAMENTO_CONFIRMADO,
         documentoId: proforma.id,
         titulo: 'Pagamento Confirmado',
-        mensagem: `Pagamento da proforma ${proforma.numeroCompleto} confirmado. Factura ${facturaSalva.numeroCompleto} emitida.`,
+        mensagem: `Pagamento da proforma ${proforma.numeroCompleto} confirmado.`,
       }, queryRunner.manager);
 
       await this.criarNotificacao({
@@ -350,17 +359,39 @@ export class DocumentoWorkflowService {
         tipo: TipoNotificacao.FACTURA_EMITIDA,
         documentoId: facturaSalva.id,
         titulo: 'Factura Disponível',
-        mensagem: `A factura ${facturaSalva.numeroCompleto} e recibo ${reciboSalvo.numeroCompleto} foram emitidos.`,
+        mensagem: `A factura foi emitida e está disponível para download.`,
         acaoUrl: `/portal/facturas/${facturaSalva.id}`,
-        acaoTexto: 'Download PDF',
+        acaoTexto: 'Ver Factura',
       }, queryRunner.manager);
 
       await queryRunner.commitTransaction();
+    } catch (error) {
+      await queryRunner.rollbackTransaction();
+      throw error;
+    } finally {
+      await queryRunner.release();
+    }
 
+    // === TRANSAÇÃO 2: Emissão Fiscal (QR Code, Hash) ===
+    // Executa separadamente para evitar deadlocks
+    try {
+      await this.emissaoFiscalService.emitirDocumento({
+        documentoId: facturaSalva.id,
+        empresaId,
+        utilizadorId: dadosPagamento.utilizadorId,
+      });
+      this.logger.log(`Factura ${facturaSalva.id} emitida fiscalmente com sucesso`);
+    } catch (fiscalError) {
+      // Loga o erro mas não falha o processo
+      this.logger.error(`Erro na emissão fiscal: ${fiscalError.message}`, fiscalError.stack);
+    }
+
+    // === NOTIFICAÇÕES ASSÍCRONAS ===
+    try {
       // Notificar via WebSocket sobre pagamento confirmado
       await this.integracaoService.onProformaPaga(proforma, empresaId);
       
-      // Notificar sobre fatura emitida e movimentar stock
+      // Notificar sobre fatura emitida
       const facturaComLinhas = await this.documentoRepo.findOne({
         where: { id: facturaSalva.id },
         relations: ['linhas', 'entidade'],
@@ -369,15 +400,11 @@ export class DocumentoWorkflowService {
       if (facturaComLinhas) {
         await this.integracaoService.onFacturaEmitida(facturaComLinhas, empresaId, dadosPagamento.utilizadorId);
       }
-
-      return { factura: facturaSalva, recibo: reciboSalvo };
-
-    } catch (error) {
-      await queryRunner.rollbackTransaction();
-      throw error;
-    } finally {
-      await queryRunner.release();
+    } catch (notifError) {
+      this.logger.error(`Erro nas notificações: ${notifError.message}`);
     }
+
+    return { factura: facturaSalva, recibo: reciboSalvo };
   }
 
   // Métodos auxiliares

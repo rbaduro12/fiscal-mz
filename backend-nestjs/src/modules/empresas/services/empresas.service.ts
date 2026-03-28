@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like } from 'typeorm';
+import { Repository, Like, Not } from 'typeorm';
 import { Empresa } from '../entities/empresa.entity';
 
 @Injectable()
@@ -56,5 +56,18 @@ export class EmpresasService {
   async update(id: string, data: Partial<Empresa>): Promise<Empresa> {
     await this.repo.update(id, data);
     return this.findOne(id);
+  }
+
+  /**
+   * Busca empresas disponíveis para B2B (excluindo a própria empresa)
+   */
+  async findB2BPartners(excludeEmpresaId: string): Promise<Empresa[]> {
+    return this.repo.find({
+      where: {
+        id: Not(excludeEmpresaId),
+        ativo: true,
+      },
+      select: ['id', 'nuit', 'nomeFiscal', 'nomeComercial', 'email', 'telefone'],
+    });
   }
 }

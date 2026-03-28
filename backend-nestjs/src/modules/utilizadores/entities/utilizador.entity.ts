@@ -2,11 +2,11 @@ import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, ManyToOne, Jo
 import { Empresa } from '../../empresas/entities/empresa.entity';
 
 export enum UserRole {
-  ADMIN = 'ADMIN',
-  GESTOR = 'GESTOR',
-  VENDEDOR = 'VENDEDOR',
-  CONTABILISTA = 'CONTABILISTA',
-  CLIENTE = 'CLIENTE',
+  ADMIN = 'ADMIN',              // Admin da Empresa (acesso total à sua empresa)
+  GESTOR = 'GESTOR',            // Gestor/Vendedor
+  VENDEDOR = 'VENDEDOR',        // Vendedor (criar cotações)
+  CONTABILISTA = 'CONTABILISTA', // Contabilista (fiscal, relatórios)
+  ADMIN_SISTEMA = 'ADMIN_SISTEMA', // Super Admin (gestão global da plataforma)
 }
 
 @Entity('utilizadores')

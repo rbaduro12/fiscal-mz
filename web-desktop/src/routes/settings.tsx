@@ -14,8 +14,8 @@ function SettingsPage() {
     <div className="p-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-fm-primary">Configurações</h1>
-        <p className="text-fm-muted mt-1">Gerencie as configurações da sua empresa</p>
+        <h1 className="text-3xl font-bold text-[#0f172a]">Configurações</h1>
+        <p className="text-[#64748b] mt-1">Gerencie as configurações da sua empresa</p>
       </div>
 
       <div className="flex gap-6">
@@ -79,8 +79,8 @@ function SettingsTab({ label, icon, active, onClick }: {
       onClick={onClick}
       className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
         active
-          ? 'bg-fm-accent/10 text-fm-accent'
-          : 'text-fm-muted hover:text-fm-primary hover:bg-fm-tertiary'
+          ? 'bg-[#1e3a5f]/10 text-[#1e3a5f]'
+          : 'text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9]'
       }`}
     >
       {icon}
@@ -95,68 +95,68 @@ function CompanySettings() {
       <h2 className="text-lg font-semibold mb-6">Dados da Empresa</h2>
       <div className="grid grid-cols-2 gap-6">
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Razão Social</label>
+          <label className="text-sm text-[#64748b] block mb-2">Razão Social</label>
           <input
             type="text"
             defaultValue="FISCAL.MZ Lda."
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Nome Comercial</label>
+          <label className="text-sm text-[#64748b] block mb-2">Nome Comercial</label>
           <input
             type="text"
             defaultValue="FISCAL.MZ"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">NUIT</label>
+          <label className="text-sm text-[#64748b] block mb-2">NUIT</label>
           <input
             type="text"
             defaultValue="123456789"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Registro Comercial</label>
+          <label className="text-sm text-[#64748b] block mb-2">Registro Comercial</label>
           <input
             type="text"
             defaultValue="12345/2020"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div className="col-span-2">
-          <label className="text-sm text-fm-muted block mb-2">Endereço</label>
+          <label className="text-sm text-[#64748b] block mb-2">Endereço</label>
           <input
             type="text"
             defaultValue="Av. 25 de Setembro, 1234, Maputo"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Telefone</label>
+          <label className="text-sm text-[#64748b] block mb-2">Telefone</label>
           <input
             type="tel"
             defaultValue="+258 21 123 456"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Email</label>
+          <label className="text-sm text-[#64748b] block mb-2">Email</label>
           <input
             type="email"
             defaultValue="info@fiscal.mz"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
       </div>
 
       <div className="flex justify-end gap-3 mt-6">
-        <button className="px-6 py-3 border border-fm-default hover:border-fm-muted text-fm-muted rounded-lg font-medium transition-colors">
+        <button className="px-6 py-3 border border-[#e2e8f0] hover:border-[#64748b] text-[#64748b] rounded-lg font-medium transition-colors">
           Cancelar
         </button>
-        <button className="px-6 py-3 bg-fm-accent hover:bg-fm-accent/80 text-white rounded-lg font-medium transition-colors">
+        <button className="px-6 py-3 bg-[#1e3a5f] hover:bg-[#1e3a5f]/80 text-white rounded-lg font-medium transition-colors">
           Salvar Alterações
         </button>
       </div>
@@ -169,43 +169,43 @@ function ProfileSettings() {
     <FiscalCard>
       <h2 className="text-lg font-semibold mb-6">Perfil do Usuário</h2>
       <div className="flex items-center gap-6 mb-6">
-        <div className="w-20 h-20 rounded-full bg-fm-accent flex items-center justify-center text-2xl font-bold text-white">
+        <div className="w-20 h-20 rounded-full bg-[#1e3a5f] flex items-center justify-center text-2xl font-bold text-white">
           JD
         </div>
         <div>
-          <h3 className="text-lg font-medium text-fm-primary">João da Silva</h3>
-          <p className="text-fm-muted">Administrador</p>
+          <h3 className="text-lg font-medium text-[#0f172a]">João da Silva</h3>
+          <p className="text-[#64748b]">Administrador</p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-6">
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Nome Completo</label>
+          <label className="text-sm text-[#64748b] block mb-2">Nome Completo</label>
           <input
             type="text"
             defaultValue="João da Silva"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Email</label>
+          <label className="text-sm text-[#64748b] block mb-2">Email</label>
           <input
             type="email"
             defaultValue="joao@fiscal.mz"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Telefone</label>
+          <label className="text-sm text-[#64748b] block mb-2">Telefone</label>
           <input
             type="tel"
             defaultValue="+258 84 123 4567"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Idioma</label>
-          <select className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none">
+          <label className="text-sm text-[#64748b] block mb-2">Idioma</label>
+          <select className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none">
             <option value="pt">Português</option>
             <option value="en">English</option>
           </select>
@@ -229,7 +229,7 @@ function NotificationSettings() {
       <h2 className="text-lg font-semibold mb-6">Notificações</h2>
       <div className="space-y-6">
         <div>
-          <h3 className="text-fm-primary font-medium mb-4">Email</h3>
+          <h3 className="text-[#0f172a] font-medium mb-4">Email</h3>
           <div className="space-y-3">
             <Toggle
               label="Nova cotação recebida"
@@ -249,8 +249,8 @@ function NotificationSettings() {
           </div>
         </div>
 
-        <div className="border-t border-fm-default pt-6">
-          <h3 className="text-fm-primary font-medium mb-4">Push</h3>
+        <div className="border-t border-[#e2e8f0] pt-6">
+          <h3 className="text-[#0f172a] font-medium mb-4">Push</h3>
           <div className="space-y-3">
             <Toggle
               label="Nova cotação recebida"
@@ -275,47 +275,47 @@ function FiscalSettings() {
       <h2 className="text-lg font-semibold mb-6">Configurações Fiscais</h2>
       <div className="space-y-6">
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Regime de IVA</label>
-          <select className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none">
+          <label className="text-sm text-[#64748b] block mb-2">Regime de IVA</label>
+          <select className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none">
             <option value="simplified">Regime Simplificado</option>
             <option value="general">Regime Geral</option>
           </select>
         </div>
 
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Taxa de IVA Padrão (%)</label>
+          <label className="text-sm text-[#64748b] block mb-2">Taxa de IVA Padrão (%)</label>
           <input
             type="number"
             defaultValue="14"
-            className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
 
         <div>
-          <label className="text-sm text-fm-muted block mb-2">Série de Documentos</label>
+          <label className="text-sm text-[#64748b] block mb-2">Série de Documentos</label>
             <div className="grid grid-cols-2 gap-4">
             <input
               type="text"
               placeholder="Faturas (FT)"
               defaultValue="2024"
-              className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+              className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
             />
             <input
               type="text"
               placeholder="Factura-Recibo (FR)"
               defaultValue="2024"
-              className="w-full px-4 py-3 bg-fm-primary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+              className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
             />
           </div>
         </div>
 
-        <div className="p-4 bg-fm-primary rounded-lg">
-          <h3 className="text-fm-primary font-medium mb-2">Certificação Software</h3>
-          <p className="text-sm text-fm-muted mb-3">Número de certificação atribuído pela AGT</p>
+        <div className="p-4 bg-[#f8fafc] rounded-lg">
+          <h3 className="text-[#0f172a] font-medium mb-2">Certificação Software</h3>
+          <p className="text-sm text-[#64748b] mb-3">Número de certificação atribuído pela AGT</p>
           <input
             type="text"
             defaultValue="1234/2020"
-            className="w-full px-4 py-3 bg-fm-secondary border border-fm-default rounded-lg text-fm-primary focus:border-fm-accent outline-none"
+            className="w-full px-4 py-3 bg-white border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:border-[#1e3a5f] outline-none"
           />
         </div>
       </div>
@@ -367,22 +367,22 @@ function PaymentMethodConfig({ name, description, enabled, config }: {
   config?: { label: string; value: string }[]
 }) {
   return (
-    <div className="p-4 bg-fm-primary rounded-lg">
+    <div className="p-4 bg-[#f8fafc] rounded-lg">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h3 className="text-fm-primary font-medium">{name}</h3>
-          <p className="text-sm text-fm-muted">{description}</p>
+          <h3 className="text-[#0f172a] font-medium">{name}</h3>
+          <p className="text-sm text-[#64748b]">{description}</p>
         </div>
-        <div className={`w-12 h-6 rounded-full p-1 transition-colors ${enabled ? 'bg-[#10B981]' : 'bg-fm-default'}`}>
+        <div className={`w-12 h-6 rounded-full p-1 transition-colors ${enabled ? 'bg-[#10B981]' : 'bg-[#e2e8f0]'}`}>
           <div className={`w-4 h-4 rounded-full bg-white transition-transform ${enabled ? 'translate-x-6' : ''}`} />
         </div>
       </div>
       {config && (
-        <div className="grid grid-cols-2 gap-4 pt-3 border-t border-fm-default">
+        <div className="grid grid-cols-2 gap-4 pt-3 border-t border-[#e2e8f0]">
           {config.map((item, i) => (
             <div key={i}>
-              <label className="text-xs text-fm-muted">{item.label}</label>
-              <p className="text-fm-primary font-mono">{item.value}</p>
+              <label className="text-xs text-[#64748b]">{item.label}</label>
+              <p className="text-[#0f172a] font-mono">{item.value}</p>
             </div>
           ))}
         </div>
@@ -394,10 +394,10 @@ function PaymentMethodConfig({ name, description, enabled, config }: {
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return (
     <label className="flex items-center justify-between cursor-pointer">
-      <span className="text-fm-primary">{label}</span>
+      <span className="text-[#0f172a]">{label}</span>
       <div
         onClick={onChange}
-        className={`w-12 h-6 rounded-full p-1 transition-colors ${checked ? 'bg-fm-accent' : 'bg-fm-default'}`}
+        className={`w-12 h-6 rounded-full p-1 transition-colors ${checked ? 'bg-[#1e3a5f]' : 'bg-[#e2e8f0]'}`}
       >
         <div className={`w-4 h-4 rounded-full bg-white transition-transform ${checked ? 'translate-x-6' : ''}`} />
       </div>

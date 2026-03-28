@@ -33,24 +33,24 @@ export function ClienteSelector({
 
   if (clienteSelecionado) {
     return (
-      <div className="p-4 bg-boho-sand/30 rounded-lg border border-boho-beige">
+      <div className="p-4 bg-[#f8fafc] rounded-lg border border-[#e2e8f0]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-boho-accent/10 rounded-full flex items-center justify-center">
-              <Building2 size={24} className="text-boho-accent" />
+            <div className="w-12 h-12 bg-[#1e3a5f]/10 rounded-full flex items-center justify-center">
+              <Building2 size={24} className="text-[#1e3a5f]" />
             </div>
             <div>
-              <p className="font-semibold text-boho-coffee">{clienteSelecionado.nome}</p>
-              <p className="text-sm text-boho-brown">NUIT: {clienteSelecionado.nuit}</p>
+              <p className="font-semibold text-[#0f172a]">{clienteSelecionado.nome}</p>
+              <p className="text-sm text-[#64748b]">NUIT: {clienteSelecionado.nuit}</p>
               {clienteSelecionado.email && (
-                <p className="text-sm text-boho-taupe">{clienteSelecionado.email}</p>
+                <p className="text-sm text-[#64748b]">{clienteSelecionado.email}</p>
               )}
             </div>
           </div>
           {!disabled && (
             <button
               onClick={onClear}
-              className="p-2 hover:bg-red-50 rounded-lg text-red-500 transition-colors"
+              className="p-2 hover:bg-[#fee2e2] rounded-lg text-[#991b1b] transition-colors"
             >
               <X size={20} />
             </button>
@@ -63,7 +63,7 @@ export function ClienteSelector({
   return (
     <div className="relative">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-boho-taupe" size={20} />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748b]" size={20} />
         <input
           type="text"
           value={busca}
@@ -74,12 +74,12 @@ export function ClienteSelector({
           onFocus={() => setMostrarLista(true)}
           placeholder="Buscar cliente por nome ou NUIT..."
           disabled={disabled}
-          className="w-full pl-10 pr-4 py-3 bg-boho-cream border border-boho-beige rounded-lg text-boho-coffee placeholder:text-boho-taupe focus:outline-none focus:ring-2 focus:ring-boho-accent/50 disabled:opacity-50"
+          className="w-full pl-10 pr-4 py-3 bg-white border border-[#e2e8f0] rounded-lg text-[#0f172a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 disabled:opacity-50"
         />
       </div>
 
       {mostrarLista && clientesFiltrados.length > 0 && (
-        <div className="absolute z-10 w-full mt-1 bg-white border border-boho-beige rounded-lg shadow-lg max-h-64 overflow-auto">
+        <div className="absolute z-10 w-full mt-1 bg-white border border-[#e2e8f0] rounded-lg shadow-sm max-h-64 overflow-auto">
           {clientesFiltrados.map((cliente) => (
             <button
               key={cliente.id}
@@ -88,15 +88,15 @@ export function ClienteSelector({
                 setBusca('')
                 setMostrarLista(false)
               }}
-              className="w-full px-4 py-3 text-left hover:bg-boho-sand border-b border-boho-beige last:border-0 transition-colors"
+              className="w-full px-4 py-3 text-left hover:bg-[#f8fafc] border-b border-[#e2e8f0] last:border-0 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-boho-accent/10 rounded-full flex items-center justify-center">
-                  <User size={16} className="text-boho-accent" />
+                <div className="w-8 h-8 bg-[#1e3a5f]/10 rounded-full flex items-center justify-center">
+                  <User size={16} className="text-[#1e3a5f]" />
                 </div>
                 <div>
-                  <p className="font-medium text-boho-coffee">{cliente.nome}</p>
-                  <p className="text-sm text-boho-brown">NUIT: {cliente.nuit}</p>
+                  <p className="font-medium text-[#0f172a]">{cliente.nome}</p>
+                  <p className="text-sm text-[#64748b]">NUIT: {cliente.nuit}</p>
                 </div>
               </div>
             </button>
@@ -105,8 +105,8 @@ export function ClienteSelector({
       )}
 
       {busca && clientesFiltrados.length === 0 && (
-        <div className="absolute z-10 w-full mt-1 bg-white border border-boho-beige rounded-lg shadow-lg p-4 text-center">
-          <p className="text-boho-brown">Nenhum cliente encontrado.</p>
+        <div className="absolute z-10 w-full mt-1 bg-white border border-[#e2e8f0] rounded-lg shadow-sm p-4 text-center">
+          <p className="text-[#64748b]">Nenhum cliente encontrado.</p>
         </div>
       )}
 

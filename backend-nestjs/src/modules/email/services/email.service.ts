@@ -83,6 +83,38 @@ export class EmailService {
   }
 
   /**
+   * Envia o Documento Fiscal Final com Anexo PDF
+   */
+  async enviarDocumentoFiscal(
+    email: string,
+    tipoDocumento: string,
+    numeroDocumento: string,
+    pdfBuffer: Buffer,
+  ): Promise<void> {
+    const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2 style="color: #1a365d;">Documento Fiscal Emitido</h2>
+        <p>Olá,</p>
+        <p>Segue em anexo a sua <strong>${tipoDocumento}</strong> número <strong>${numeroDocumento}</strong>.</p>
+        <p>Obrigado por utilizar os nossos serviços.</p>
+        <p style="color: #718096; font-size: 12px; margin-top: 30px;">
+          Este é um email automático do sistema FISCAL.MZ
+        </p>
+      </div>
+    `;
+
+    await this.sendEmail({
+      to: email,
+      subject: `${tipoDocumento} - ${numeroDocumento}`,
+      html,
+      attachments: [{
+        filename: `${tipoDocumento}_${numeroDocumento.replace(/\//g, '_')}.pdf`,
+        content: pdfBuffer,
+      }],
+    });
+  }
+
+  /**
    * Notifica pagamento recebido
    */
   async notificarPagamentoRecebido(

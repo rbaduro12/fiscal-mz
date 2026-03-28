@@ -11,8 +11,8 @@ export function FiscalCard({ children, className, hover = false }: FiscalCardPro
   return (
     <div
       className={cn(
-        'bg-white border border-boho-beige rounded-2xl p-6 shadow-boho',
-        hover && 'hover:shadow-boho-lg transition-shadow cursor-pointer',
+        'bg-white border border-[#e2e8f0] rounded-xl p-6 shadow-sm',
+        hover && 'hover:shadow-md transition-shadow cursor-pointer',
         className
       )}
     >
@@ -31,8 +31,8 @@ export function FiscalCardHeader({ title, subtitle, action }: FiscalCardHeaderPr
   return (
     <div className="flex items-start justify-between mb-4">
       <div>
-        <h3 className="text-lg font-display font-semibold text-boho-coffee">{title}</h3>
-        {subtitle && <p className="text-sm text-boho-brown mt-1">{subtitle}</p>}
+        <h3 className="text-lg font-bold text-[#0f172a]">{title}</h3>
+        {subtitle && <p className="text-sm text-[#64748b] mt-1">{subtitle}</p>}
       </div>
       {action && <div>{action}</div>}
     </div>
@@ -45,7 +45,7 @@ interface FiscalCardFooterProps {
 
 export function FiscalCardFooter({ children }: FiscalCardFooterProps) {
   return (
-    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-boho-beige">
+    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-[#e2e8f0]">
       {children}
     </div>
   )

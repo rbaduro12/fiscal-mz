@@ -9,8 +9,10 @@ import {
   OneToMany,
 } from 'typeorm';
 import { ItemCotacao } from './item-cotacao.entity';
+import { Empresa } from '../../empresas/entities/empresa.entity';
 
 export enum CotacaoStatus {
+  SOLICITADA = 'SOLICITADA',
   RASCUNHO = 'RASCUNHO',
   ENVIADA = 'ENVIADA',
   NEGOCIANDO = 'NEGOCIANDO',
@@ -36,11 +38,19 @@ export class Cotacao {
   @Column({ type: 'uuid', name: 'tenant_id' })
   tenantId: string;
 
+  @ManyToOne(() => Empresa)
+  @JoinColumn({ name: 'tenant_id' })
+  vendedor: Empresa;
+
   @Column({ type: 'uuid', name: 'vendedor_id' })
   vendedorId: string;
 
   @Column({ type: 'uuid', name: 'cliente_id' })
   clienteId: string;
+
+  @ManyToOne(() => Empresa)
+  @JoinColumn({ name: 'cliente_id' })
+  cliente: Empresa;
 
   @Column({ length: 30, unique: true })
   numero: string;

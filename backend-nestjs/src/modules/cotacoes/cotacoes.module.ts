@@ -13,6 +13,7 @@ import { Documento } from '../documentos/entities/documento.entity';
 import { Pagamento } from '../payments/entities/pagamento.entity';
 import { NotificacoesModule } from '../notificacoes/notificacoes.module';
 import { Artigo } from '../artigos/entities/artigo.entity';
+import { Empresa } from '../empresas/entities/empresa.entity';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { Artigo } from '../artigos/entities/artigo.entity';
       Documento,
       Pagamento,
       Artigo,
+      Empresa,
     ]),
     NotificacoesModule,
   ],

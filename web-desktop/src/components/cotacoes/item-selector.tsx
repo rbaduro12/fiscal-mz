@@ -79,13 +79,13 @@ export function ItemSelector({ artigos, itens, onChange, disabled }: ItemSelecto
       {itens.map((item, index) => (
         <div
           key={index}
-          className="p-4 bg-white border border-boho-beige rounded-lg space-y-3"
+          className="p-4 bg-white border border-[#e2e8f0] rounded-lg space-y-3"
         >
           {/* Busca de artigo */}
           {!item.artigoId && (
             <div className="relative">
               <div className="flex items-center gap-2">
-                <Search size={18} className="text-boho-taupe" />
+                <Search size={18} className="text-[#64748b]" />
                 <input
                   type="text"
                   value={mostrarLista === index ? busca : ''}
@@ -96,20 +96,20 @@ export function ItemSelector({ artigos, itens, onChange, disabled }: ItemSelecto
                   onFocus={() => setMostrarLista(index)}
                   placeholder="Buscar artigo..."
                   disabled={disabled}
-                  className="flex-1 px-3 py-2 bg-boho-cream border border-boho-beige rounded-lg text-boho-coffee placeholder:text-boho-taupe focus:outline-none focus:ring-2 focus:ring-boho-accent/50"
+                  className="flex-1 px-3 py-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50"
                 />
               </div>
 
               {mostrarLista === index && artigosFiltrados.length > 0 && (
-                <div className="absolute z-10 w-full mt-1 bg-white border border-boho-beige rounded-lg shadow-lg max-h-48 overflow-auto">
+                <div className="absolute z-10 w-full mt-1 bg-white border border-[#e2e8f0] rounded-lg shadow-sm max-h-48 overflow-auto">
                   {artigosFiltrados.map((artigo) => (
                     <button
                       key={artigo.id}
                       onClick={() => selecionarArtigo(index, artigo)}
-                      className="w-full px-4 py-2 text-left hover:bg-boho-sand border-b border-boho-beige last:border-0 transition-colors"
+                      className="w-full px-4 py-2 text-left hover:bg-[#f8fafc] border-b border-[#e2e8f0] last:border-0 transition-colors"
                     >
-                      <p className="font-medium text-boho-coffee">{artigo.descricao}</p>
-                      <p className="text-sm text-boho-brown">
+                      <p className="font-medium text-[#0f172a]">{artigo.descricao}</p>
+                      <p className="text-sm text-[#64748b]">
                         {artigo.codigo} • MZN {artigo.precoUnitario.toLocaleString('pt-MZ')} • IVA {artigo.ivaPercent}%
                       </p>
                     </button>
@@ -122,29 +122,29 @@ export function ItemSelector({ artigos, itens, onChange, disabled }: ItemSelecto
           {/* Campos do item */}
           <div className="grid grid-cols-12 gap-3">
             <div className="col-span-6">
-              <label className="text-xs text-boho-brown block mb-1">Descrição *</label>
+              <label className="text-xs text-[#64748b] block mb-1">Descrição *</label>
               <input
                 type="text"
                 value={item.descricao}
                 onChange={(e) => updateItem(index, 'descricao', e.target.value)}
                 disabled={disabled}
                 placeholder="Descrição do item"
-                className="w-full px-3 py-2 bg-boho-cream border border-boho-beige rounded-lg text-boho-coffee focus:outline-none focus:ring-2 focus:ring-boho-accent/50 disabled:opacity-50"
+                className="w-full px-3 py-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 disabled:opacity-50"
               />
             </div>
             <div className="col-span-2">
-              <label className="text-xs text-boho-brown block mb-1">Qtd *</label>
+              <label className="text-xs text-[#64748b] block mb-1">Qtd *</label>
               <input
                 type="number"
                 min={1}
                 value={item.quantidade}
                 onChange={(e) => updateItem(index, 'quantidade', parseInt(e.target.value) || 1)}
                 disabled={disabled}
-                className="w-full px-3 py-2 bg-boho-cream border border-boho-beige rounded-lg text-boho-coffee text-center focus:outline-none focus:ring-2 focus:ring-boho-accent/50 disabled:opacity-50"
+                className="w-full px-3 py-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] text-center focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 disabled:opacity-50"
               />
             </div>
             <div className="col-span-2">
-              <label className="text-xs text-boho-brown block mb-1">Preço *</label>
+              <label className="text-xs text-[#64748b] block mb-1">Preço *</label>
               <input
                 type="number"
                 min={0}
@@ -152,16 +152,16 @@ export function ItemSelector({ artigos, itens, onChange, disabled }: ItemSelecto
                 value={item.precoUnitario}
                 onChange={(e) => updateItem(index, 'precoUnitario', parseFloat(e.target.value) || 0)}
                 disabled={disabled}
-                className="w-full px-3 py-2 bg-boho-cream border border-boho-beige rounded-lg text-boho-coffee text-right focus:outline-none focus:ring-2 focus:ring-boho-accent/50 disabled:opacity-50"
+                className="w-full px-3 py-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] text-right focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 disabled:opacity-50"
               />
             </div>
             <div className="col-span-2">
-              <label className="text-xs text-boho-brown block mb-1">IVA %</label>
+              <label className="text-xs text-[#64748b] block mb-1">IVA %</label>
               <select
                 value={item.taxaIva}
                 onChange={(e) => updateItem(index, 'taxaIva', Number(e.target.value))}
                 disabled={disabled}
-                className="w-full px-3 py-2 bg-boho-cream border border-boho-beige rounded-lg text-boho-coffee focus:outline-none focus:ring-2 focus:ring-boho-accent/50 disabled:opacity-50"
+                className="w-full px-3 py-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-lg text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 disabled:opacity-50"
               >
                 <option value={0}>0%</option>
                 <option value={5}>5%</option>
@@ -172,9 +172,9 @@ export function ItemSelector({ artigos, itens, onChange, disabled }: ItemSelecto
           </div>
 
           {/* Desconto e Total */}
-          <div className="flex items-center justify-between pt-2 border-t border-boho-beige/50">
+          <div className="flex items-center justify-between pt-2 border-t border-[#e2e8f0]/50">
             <div className="flex items-center gap-2">
-              <label className="text-xs text-boho-brown">Desconto %</label>
+              <label className="text-xs text-[#64748b]">Desconto %</label>
               <input
                 type="number"
                 min={0}
@@ -182,20 +182,20 @@ export function ItemSelector({ artigos, itens, onChange, disabled }: ItemSelecto
                 value={item.desconto}
                 onChange={(e) => updateItem(index, 'desconto', parseFloat(e.target.value) || 0)}
                 disabled={disabled}
-                className="w-20 px-2 py-1 bg-boho-cream border border-boho-beige rounded text-boho-coffee text-right text-sm focus:outline-none focus:ring-2 focus:ring-boho-accent/50 disabled:opacity-50"
+                className="w-20 px-2 py-1 bg-[#f8fafc] border border-[#e2e8f0] rounded text-[#0f172a] text-right text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 disabled:opacity-50"
               />
             </div>
             <div className="flex items-center gap-4">
-              <span className="text-sm text-boho-brown">
+              <span className="text-sm text-[#64748b]">
                 Total:{' '}
-                <span className="font-mono font-medium text-boho-coffee">
+                <span className="font-mono font-medium text-[#0f172a]">
                   MZN {calcularTotalLinha(item).toLocaleString('pt-MZ', { minimumFractionDigits: 2 })}
                 </span>
               </span>
               {itens.length > 1 && !disabled && (
                 <button
                   onClick={() => removeItem(index)}
-                  className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                  className="p-2 text-[#991b1b] hover:bg-[#fee2e2] rounded-lg transition-colors"
                 >
                   <Trash2 size={18} />
                 </button>
@@ -209,7 +209,7 @@ export function ItemSelector({ artigos, itens, onChange, disabled }: ItemSelecto
       {!disabled && (
         <button
           onClick={addItem}
-          className="w-full py-3 px-4 border-2 border-dashed border-boho-beige hover:border-boho-accent text-boho-brown hover:text-boho-accent rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3 px-4 border-2 border-dashed border-[#e2e8f0] hover:border-[#1e3a5f] text-[#64748b] hover:text-[#1e3a5f] rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
         >
           <Plus size={18} />
           Adicionar Item

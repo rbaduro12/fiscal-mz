@@ -23,7 +23,7 @@ import { GenerateProformaHandler } from '../commands/handlers/generate-proforma.
 import { PaymentOrchestrator, PaymentRequest } from '../services/payment-orchestrator.service';
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
 
-@Controller('api/v1')
+@Controller()
 @UseGuards(JwtAuthGuard)
 export class CotacoesController {
   constructor(
@@ -34,9 +34,9 @@ export class CotacoesController {
     private paymentOrchestrator: PaymentOrchestrator,
   ) {}
 
-  // ==================== COTAÇÕES ====================
+  // ==================== COTAÇÕES (Quotes em PT) ====================
 
-  @Post('quotes')
+  @Post('cotacoes')
   @HttpCode(HttpStatus.CREATED)
   @RateLimit(10, 60) // 10 requests por minuto
   async createQuote(
@@ -51,7 +51,7 @@ export class CotacoesController {
     return this.createQuoteHandler.execute(command);
   }
 
-  @Get('quotes/sent')
+  @Get('cotacoes/enviadas')
   async getSentQuotes(
     @CurrentUser() user: any,
     @Query('page') page = 1,
@@ -60,7 +60,7 @@ export class CotacoesController {
     return this.cotacoesService.findByVendedor(user.empresaId, page, limit);
   }
 
-  @Get('quotes/received')
+  @Get('cotacoes/recebidas')
   async getReceivedQuotes(
     @CurrentUser() user: any,
     @Query('page') page = 1,
@@ -69,12 +69,28 @@ export class CotacoesController {
     return this.cotacoesService.findByCliente(user.empresaId, page, limit);
   }
 
-  @Get('quotes/:id')
+  @Post('cotacoes/solicitar')
+  @HttpCode(HttpStatus.CREATED)
+  @RateLimit(10, 60)
+  async solicitarCotacaoB2B(
+    @Body() data: any,
+    @CurrentUser() user: any,
+  ) {
+    // Empresa atual (Compradora) solicita cotação de um fornecedor
+    return this.cotacoesService.solicitarCotacao(
+      user.empresaId, // Quem pede
+      data.fornecedorId, // De quem pede
+      data.itens,
+      data.observacoes
+    );
+  }
+
+  @Get('cotacoes/:id')
   async getQuote(@Param('id') id: string, @CurrentUser() user: any) {
     return this.cotacoesService.findOne(id, user.empresaId);
   }
 
-  @Patch('quotes/:id/accept')
+  @Patch('cotacoes/:id/aceitar')
   async acceptQuote(
     @Param('id') id: string,
     @Body() data: AcceptQuoteCommand['data'],
@@ -84,7 +100,7 @@ export class CotacoesController {
     return this.acceptQuoteHandler.execute(command);
   }
 
-  @Post('quotes/:id/proforma')
+  @Post('cotacoes/:id/proforma')
   async generateProforma(@Param('id') id: string, @CurrentUser() user: any) {
     const command = new GenerateProformaCommand(id, user.empresaId);
     return this.generateProformaHandler.execute(command);

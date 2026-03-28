@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ValidarRouteImport } from './routes/validar'
 import { Route as StockRouteImport } from './routes/stock'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ReportsRouteImport } from './routes/reports'
@@ -29,6 +30,11 @@ import { Route as QuotesNewRouteImport } from './routes/quotes/new'
 import { Route as QuotesQuoteIdRouteImport } from './routes/quotes/$quoteId'
 import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
 
+const ValidarRoute = ValidarRouteImport.update({
+  id: '/validar',
+  path: '/validar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StockRoute = StockRouteImport.update({
   id: '/stock',
   path: '/stock',
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/stock': typeof StockRoute
+  '/validar': typeof ValidarRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/quotes/$quoteId': typeof QuotesQuoteIdRoute
   '/quotes/new': typeof QuotesNewRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/stock': typeof StockRoute
+  '/validar': typeof ValidarRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/quotes/$quoteId': typeof QuotesQuoteIdRoute
   '/quotes/new': typeof QuotesNewRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/stock': typeof StockRoute
+  '/validar': typeof ValidarRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/quotes/$quoteId': typeof QuotesQuoteIdRoute
   '/quotes/new': typeof QuotesNewRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/stock'
+    | '/validar'
     | '/admin/dashboard'
     | '/quotes/$quoteId'
     | '/quotes/new'
@@ -229,6 +239,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/stock'
+    | '/validar'
     | '/admin/dashboard'
     | '/quotes/$quoteId'
     | '/quotes/new'
@@ -250,6 +261,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/stock'
+    | '/validar'
     | '/admin/dashboard'
     | '/quotes/$quoteId'
     | '/quotes/new'
@@ -272,11 +284,19 @@ export interface RootRouteChildren {
   ReportsRoute: typeof ReportsRoute
   SettingsRoute: typeof SettingsRoute
   StockRoute: typeof StockRoute
+  ValidarRoute: typeof ValidarRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/validar': {
+      id: '/validar'
+      path: '/validar'
+      fullPath: '/validar'
+      preLoaderRoute: typeof ValidarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stock': {
       id: '/stock'
       path: '/stock'
@@ -443,6 +463,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReportsRoute: ReportsRoute,
   SettingsRoute: SettingsRoute,
   StockRoute: StockRoute,
+  ValidarRoute: ValidarRoute,
   AdminDashboardRoute: AdminDashboardRoute,
 }
 export const routeTree = rootRouteImport

@@ -8,41 +8,41 @@ interface StatusBadgeProps {
 const statusConfig = {
   RASCUNHO: {
     label: 'Rascunho',
-    className: 'bg-gray-100 text-gray-700 border-gray-200',
-    dot: 'bg-gray-400',
+    className: 'bg-[#f1f5f9] text-[#475569] border-[#e2e8f0]',
+    dot: 'bg-[#64748b]',
   },
   ENVIADA: {
     label: 'Enviada',
-    className: 'bg-blue-50 text-blue-700 border-blue-200',
-    dot: 'bg-blue-500',
+    className: 'bg-[#dbeafe] text-[#1e40af] border-[#93c5fd]',
+    dot: 'bg-[#1e40af]',
   },
   ACEITE: {
     label: 'Aceite',
-    className: 'bg-green-50 text-green-700 border-green-200',
-    dot: 'bg-green-500',
+    className: 'bg-[#d1fae5] text-[#065f46] border-[#6ee7b7]',
+    dot: 'bg-[#065f46]',
   },
   REJEITADA: {
     label: 'Rejeitada',
-    className: 'bg-red-50 text-red-700 border-red-200',
-    dot: 'bg-red-500',
+    className: 'bg-[#fee2e2] text-[#991b1b] border-[#fca5a5]',
+    dot: 'bg-[#991b1b]',
   },
   CONVERTIDA: {
     label: 'Convertida',
-    className: 'bg-purple-50 text-purple-700 border-purple-200',
-    dot: 'bg-purple-500',
+    className: 'bg-[#f3e8ff] text-[#7c3aed] border-[#c4b5fd]',
+    dot: 'bg-[#7c3aed]',
   },
   EXPIRADA: {
     label: 'Expirada',
-    className: 'bg-amber-50 text-amber-700 border-amber-200',
-    dot: 'bg-amber-500',
+    className: 'bg-[#fef3c7] text-[#92400e] border-[#fcd34d]',
+    dot: 'bg-[#92400e]',
   },
 }
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
   const config = statusConfig[status as keyof typeof statusConfig] || {
     label: status,
-    className: 'bg-gray-100 text-gray-700 border-gray-200',
-    dot: 'bg-gray-400',
+    className: 'bg-[#f1f5f9] text-[#475569] border-[#e2e8f0]',
+    dot: 'bg-[#64748b]',
   }
 
   return (

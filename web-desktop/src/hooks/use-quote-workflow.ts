@@ -4,7 +4,8 @@ import {
   cotacoesService, 
   type CriarCotacaoInput, 
   type AceitarCotacaoInput,
-  type Cotacao 
+  type Cotacao,
+  type EmpresaB2B,
 } from '@/services/cotacoes.service'
 import { queryKeys } from '@/lib/query-client'
 
@@ -54,6 +55,38 @@ export function useQuoteWorkflow(cotacaoId?: string) {
     },
   })
 
+  // Mutação para rejeitar cotação
+  const rejectMutation = useMutation({
+    mutationFn: async (motivo: string) => {
+      if (!cotacaoId) throw new Error('ID da cotação é obrigatório')
+      return cotacoesService.rejeitar(cotacaoId, motivo)
+    },
+    onMutate: async (_motivo) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.cotacoes.detail(cotacaoId!) })
+      
+      const previousQuote = queryClient.getQueryData<Cotacao>(queryKeys.cotacoes.detail(cotacaoId!))
+      
+      if (previousQuote) {
+        queryClient.setQueryData(queryKeys.cotacoes.detail(cotacaoId!), {
+          ...previousQuote,
+          status: 'REJEITADA',
+          updatedAt: new Date().toISOString(),
+        })
+      }
+      
+      return { previousQuote }
+    },
+    onError: (_err, _variables, context) => {
+      if (context?.previousQuote) {
+        queryClient.setQueryData(queryKeys.cotacoes.detail(cotacaoId!), context.previousQuote)
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.cotacoes.detail(cotacaoId!) })
+      queryClient.invalidateQueries({ queryKey: queryKeys.cotacoes.all({}) })
+    },
+  })
+
   // Mutação para gerar proforma
   const generateProformaMutation = useMutation({
     mutationFn: async () => {
@@ -71,6 +104,10 @@ export function useQuoteWorkflow(cotacaoId?: string) {
     return acceptMutation.mutateAsync(input || {})
   }, [acceptMutation])
 
+  const rejectQuote = useCallback((motivo: string) => {
+    return rejectMutation.mutateAsync(motivo)
+  }, [rejectMutation])
+
   const generateProforma = useCallback(() => {
     return generateProformaMutation.mutateAsync()
   }, [generateProformaMutation])
@@ -82,9 +119,11 @@ export function useQuoteWorkflow(cotacaoId?: string) {
     error: quoteQuery.error,
     // Actions
     acceptQuote,
+    rejectQuote,
     generateProforma,
     // States
     isAccepting: acceptMutation.isPending,
+    isRejecting: rejectMutation.isPending,
     isGeneratingProforma: generateProformaMutation.isPending,
   }
 }
@@ -152,6 +191,16 @@ export function useWalletBalance() {
     queryKey: ['wallet', 'balance'],
     queryFn: async () => {
       return cotacoesService.obterSaldoWallet()
+    },
+  })
+}
+
+// Hook para listar empresas B2B disponíveis
+export function useEmpresasB2B() {
+  return useQuery<EmpresaB2B[]>({
+    queryKey: ['empresas', 'b2b'],
+    queryFn: async () => {
+      return cotacoesService.listarEmpresasB2B()
     },
   })
 }

@@ -69,14 +69,14 @@ function MyPaymentsPage() {
   const getStatusConfig = (status: string) => {
     const configs: Record<string, { bg: string; text: string; label: string; icon: any }> = {
       'CONFIRMADO': { 
-        bg: 'bg-boho-sage/10', 
-        text: 'text-boho-sage', 
+        bg: 'bg-[#10b981]/10', 
+        text: 'text-[#065f46]', 
         label: 'Confirmado',
         icon: CheckCircle
       },
       'PENDENTE': { 
-        bg: 'bg-boho-mustard/10', 
-        text: 'text-boho-mustard', 
+        bg: 'bg-[#f59e0b]/10', 
+        text: 'text-[#92400e]', 
         label: 'Pendente',
         icon: Clock
       },
@@ -109,10 +109,10 @@ function MyPaymentsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-display font-bold text-boho-coffee mb-1">
+          <h1 className="text-3xl font-bold font-bold text-[#0f172a] mb-1">
             Meus Pagamentos
           </h1>
-          <p className="text-boho-brown">
+          <p className="text-[#64748b]">
             Gerencie seus pagamentos e visualize histórico
           </p>
         </div>
@@ -120,14 +120,14 @@ function MyPaymentsPage() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-gradient-to-br from-boho-terracotta to-boho-coffee rounded-2xl p-6 text-white">
+        <div className="bg-gradient-to-br from-[#1e3a5f] to-[#152a45] rounded-2xl p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
               <Clock className="w-6 h-6" />
             </div>
             <span className="text-white/80 text-sm">Pendentes</span>
           </div>
-          <p className="text-3xl font-display font-bold">
+          <p className="text-3xl font-bold font-bold">
             MZN {totalPending.toLocaleString('pt-MZ')}
           </p>
           <p className="text-white/80 text-sm mt-1">
@@ -135,32 +135,32 @@ function MyPaymentsPage() {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 shadow-boho border border-boho-beige">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#e2e8f0]">
           <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-boho-sage/10 rounded-xl flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-boho-sage" />
+            <div className="w-12 h-12 bg-[#10b981]/10 rounded-xl flex items-center justify-center">
+              <CheckCircle className="w-6 h-6 text-[#065f46]" />
             </div>
-            <span className="text-boho-brown text-sm">Confirmados</span>
+            <span className="text-[#64748b] text-sm">Confirmados</span>
           </div>
-          <p className="text-3xl font-display font-bold text-boho-coffee">
+          <p className="text-3xl font-bold font-bold text-[#0f172a]">
             {completedPayments.length}
           </p>
-          <p className="text-boho-brown text-sm mt-1">
+          <p className="text-[#64748b] text-sm mt-1">
             Este ano
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 shadow-boho border border-boho-beige">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#e2e8f0]">
           <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-boho-mustard/10 rounded-xl flex items-center justify-center">
-              <CreditCard className="w-6 h-6 text-boho-mustard" />
+            <div className="w-12 h-12 bg-[#f59e0b]/10 rounded-xl flex items-center justify-center">
+              <CreditCard className="w-6 h-6 text-[#92400e]" />
             </div>
-            <span className="text-boho-brown text-sm">Método preferido</span>
+            <span className="text-[#64748b] text-sm">Método preferido</span>
           </div>
-          <p className="text-3xl font-display font-bold text-boho-coffee">
+          <p className="text-3xl font-bold font-bold text-[#0f172a]">
             M-Pesa
           </p>
-          <p className="text-boho-brown text-sm mt-1">
+          <p className="text-[#64748b] text-sm mt-1">
             80% dos pagamentos
           </p>
         </div>
@@ -168,17 +168,17 @@ function MyPaymentsPage() {
 
       {/* Pending Payments Section */}
       {pendingPayments.length > 0 && (
-        <div className="bg-white rounded-2xl p-6 shadow-boho border border-boho-beige mb-8">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#e2e8f0] mb-8">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-display font-semibold text-boho-coffee">
+              <h2 className="text-xl font-bold font-semibold text-[#0f172a]">
                 Pagamentos Pendentes
               </h2>
-              <p className="text-sm text-boho-brown">
+              <p className="text-sm text-[#64748b]">
                 Efetue o pagamento para evitar atrasos
               </p>
             </div>
-            <span className="px-4 py-2 bg-boho-mustard/10 text-boho-mustard rounded-full text-sm font-medium">
+            <span className="px-4 py-2 bg-[#f59e0b]/10 text-[#92400e] rounded-full text-sm font-medium">
               {pendingPayments.length} pendente(s)
             </span>
           </div>
@@ -187,15 +187,15 @@ function MyPaymentsPage() {
             {pendingPayments.map((payment) => (
               <div 
                 key={payment.id}
-                className="p-4 border border-boho-beige rounded-xl hover:border-boho-terracotta transition-colors"
+                className="p-4 border border-[#e2e8f0] rounded-xl hover:border-[#1e3a5f] transition-colors"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="font-mono text-sm text-boho-terracotta">
+                      <span className="font-mono text-sm text-[#1e3a5f]">
                         {payment.documentId}
                       </span>
-                      <span className="px-2 py-1 bg-boho-mustard/10 text-boho-mustard text-xs rounded-full">
+                      <span className="px-2 py-1 bg-[#f59e0b]/10 text-[#92400e] text-xs rounded-full">
                         Pendente
                       </span>
                       {payment.dueDate && new Date(payment.dueDate) < new Date() && (
@@ -204,19 +204,19 @@ function MyPaymentsPage() {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-medium text-boho-coffee">{payment.description}</h3>
-                    <p className="text-sm text-boho-brown">
+                    <h3 className="font-medium text-[#0f172a]">{payment.description}</h3>
+                    <p className="text-sm text-[#64748b]">
                       Vencimento: {payment.dueDate ? new Date(payment.dueDate).toLocaleDateString('pt-MZ') : 'N/A'}
                     </p>
                   </div>
                   
                   <div className="flex items-center gap-4">
-                    <p className="text-xl font-mono font-bold text-boho-coffee">
+                    <p className="text-xl font-mono font-bold text-[#0f172a]">
                       MZN {payment.amount.toLocaleString('pt-MZ')}
                     </p>
                     <button
                       onClick={() => handlePayment(payment)}
-                      className="flex items-center gap-2 px-6 py-3 bg-boho-terracotta hover:bg-boho-coffee text-white rounded-xl font-medium transition-colors"
+                      className="flex items-center gap-2 px-6 py-3 bg-[#1e3a5f] hover:bg-[#0f172a] text-white rounded-xl font-medium transition-colors"
                     >
                       Pagar agora
                       <ArrowRight className="w-4 h-4" />
@@ -230,17 +230,17 @@ function MyPaymentsPage() {
       )}
 
       {/* Payment History */}
-      <div className="bg-white rounded-2xl p-6 shadow-boho border border-boho-beige">
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#e2e8f0]">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-display font-semibold text-boho-coffee">
+            <h2 className="text-xl font-bold font-semibold text-[#0f172a]">
               Histórico de Pagamentos
             </h2>
-            <p className="text-sm text-boho-brown">
+            <p className="text-sm text-[#64748b]">
               Todos os seus pagamentos realizados
             </p>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 border border-boho-beige hover:border-boho-terracotta rounded-xl text-boho-brown hover:text-boho-terracotta transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 border border-[#e2e8f0] hover:border-[#1e3a5f] rounded-xl text-[#64748b] hover:text-[#1e3a5f] transition-colors">
             <Download className="w-4 h-4" />
             Exportar
           </button>
@@ -249,13 +249,13 @@ function MyPaymentsPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-boho-beige">
-                <th className="text-left py-3 px-4 text-sm font-medium text-boho-taupe">Referência</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-boho-taupe">Descrição</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-boho-taupe">Data</th>
-                <th className="text-right py-3 px-4 text-sm font-medium text-boho-taupe">Valor</th>
-                <th className="text-center py-3 px-4 text-sm font-medium text-boho-taupe">Método</th>
-                <th className="text-center py-3 px-4 text-sm font-medium text-boho-taupe">Status</th>
+              <tr className="border-b border-[#e2e8f0]">
+                <th className="text-left py-3 px-4 text-sm font-medium text-[#94a3b8]">Referência</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-[#94a3b8]">Descrição</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-[#94a3b8]">Data</th>
+                <th className="text-right py-3 px-4 text-sm font-medium text-[#94a3b8]">Valor</th>
+                <th className="text-center py-3 px-4 text-sm font-medium text-[#94a3b8]">Método</th>
+                <th className="text-center py-3 px-4 text-sm font-medium text-[#94a3b8]">Status</th>
                 <th className="py-3 px-4"></th>
               </tr>
             </thead>
@@ -265,30 +265,30 @@ function MyPaymentsPage() {
                 const StatusIcon = statusConfig.icon
                 
                 return (
-                  <tr key={payment.id} className="border-b border-boho-beige/50 hover:bg-boho-sand/30 transition-colors">
+                  <tr key={payment.id} className="border-b border-[#e2e8f0]/50 hover:bg-[#f1f5f9]/30 transition-colors">
                     <td className="py-4 px-4">
-                      <span className="font-mono text-sm text-boho-coffee">{payment.id}</span>
+                      <span className="font-mono text-sm text-[#0f172a]">{payment.id}</span>
                     </td>
                     <td className="py-4 px-4">
-                      <p className="text-boho-coffee">{payment.description}</p>
+                      <p className="text-[#0f172a]">{payment.description}</p>
                       {payment.documentId && (
-                        <p className="text-xs text-boho-taupe">Doc: {payment.documentId}</p>
+                        <p className="text-xs text-[#94a3b8]">Doc: {payment.documentId}</p>
                       )}
                     </td>
-                    <td className="py-4 px-4 text-sm text-boho-brown">
+                    <td className="py-4 px-4 text-sm text-[#64748b]">
                       {payment.date 
                         ? new Date(payment.date).toLocaleDateString('pt-MZ')
                         : '-'
                       }
                     </td>
-                    <td className="py-4 px-4 text-right font-mono text-boho-coffee">
+                    <td className="py-4 px-4 text-right font-mono text-[#0f172a]">
                       MZN {payment.amount.toLocaleString('pt-MZ')}
                     </td>
                     <td className="py-4 px-4 text-center">
                       {payment.method ? (
-                        <span className="text-sm text-boho-brown">{payment.method}</span>
+                        <span className="text-sm text-[#64748b]">{payment.method}</span>
                       ) : (
-                        <span className="text-sm text-boho-taupe">-</span>
+                        <span className="text-sm text-[#94a3b8]">-</span>
                       )}
                     </td>
                     <td className="py-4 px-4 text-center">
@@ -302,16 +302,16 @@ function MyPaymentsPage() {
                         {payment.status === 'PENDENTE' ? (
                           <button
                             onClick={() => handlePayment(payment)}
-                            className="px-3 py-1.5 bg-boho-terracotta hover:bg-boho-coffee text-white text-xs rounded-lg transition-colors"
+                            className="px-3 py-1.5 bg-[#1e3a5f] hover:bg-[#0f172a] text-white text-xs rounded-lg transition-colors"
                           >
                             Pagar
                           </button>
                         ) : (
                           <>
-                            <button className="p-2 hover:bg-boho-sand rounded-lg text-boho-taupe hover:text-boho-coffee transition-colors">
+                            <button className="p-2 hover:bg-[#f1f5f9] rounded-lg text-[#94a3b8] hover:text-[#0f172a] transition-colors">
                               <Eye className="w-4 h-4" />
                             </button>
-                            <button className="p-2 hover:bg-boho-sand rounded-lg text-boho-taupe hover:text-boho-coffee transition-colors">
+                            <button className="p-2 hover:bg-[#f1f5f9] rounded-lg text-[#94a3b8] hover:text-[#0f172a] transition-colors">
                               <Download className="w-4 h-4" />
                             </button>
                           </>
@@ -331,9 +331,9 @@ function MyPaymentsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
           <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
             {/* Header */}
-            <div className="bg-boho-coffee p-6 text-white">
+            <div className="bg-[#0f172a] p-6 text-white">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-display font-semibold">
+                <h3 className="text-xl font-bold font-semibold">
                   {paymentStep === 'success' ? 'Pagamento Confirmado!' : 'Efetuar Pagamento'}
                 </h3>
                 {paymentStep !== 'success' && (
@@ -348,7 +348,7 @@ function MyPaymentsPage() {
               {paymentStep !== 'success' && (
                 <div className="mt-4">
                   <p className="text-white/80 text-sm">{selectedPayment.description}</p>
-                  <p className="text-3xl font-display font-bold mt-2">
+                  <p className="text-3xl font-bold font-bold mt-2">
                     MZN {selectedPayment.amount.toLocaleString('pt-MZ')}
                   </p>
                 </div>
@@ -359,66 +359,66 @@ function MyPaymentsPage() {
             <div className="p-6">
               {paymentStep === 'method' && (
                 <div className="space-y-4">
-                  <p className="text-boho-coffee font-medium mb-4">Selecione o método de pagamento:</p>
+                  <p className="text-[#0f172a] font-medium mb-4">Selecione o método de pagamento:</p>
                   
                   <button
                     onClick={() => setSelectedMethod('mpesa')}
                     className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all ${
                       selectedMethod === 'mpesa' 
-                        ? 'border-boho-terracotta bg-boho-terracotta/5' 
-                        : 'border-boho-beige hover:border-boho-terracotta'
+                        ? 'border-[#1e3a5f] bg-[#1e3a5f]/5' 
+                        : 'border-[#e2e8f0] hover:border-[#1e3a5f]'
                     }`}
                   >
-                    <div className="w-12 h-12 bg-boho-sage/10 rounded-xl flex items-center justify-center">
-                      <Smartphone className="w-6 h-6 text-boho-sage" />
+                    <div className="w-12 h-12 bg-[#10b981]/10 rounded-xl flex items-center justify-center">
+                      <Smartphone className="w-6 h-6 text-[#065f46]" />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-medium text-boho-coffee">M-Pesa</p>
-                      <p className="text-sm text-boho-brown">Pagamento via celular</p>
+                      <p className="font-medium text-[#0f172a]">M-Pesa</p>
+                      <p className="text-sm text-[#64748b]">Pagamento via celular</p>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-boho-taupe" />
+                    <ChevronRight className="w-5 h-5 text-[#94a3b8]" />
                   </button>
 
                   <button
                     onClick={() => setSelectedMethod('bank')}
                     className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all ${
                       selectedMethod === 'bank' 
-                        ? 'border-boho-terracotta bg-boho-terracotta/5' 
-                        : 'border-boho-beige hover:border-boho-terracotta'
+                        ? 'border-[#1e3a5f] bg-[#1e3a5f]/5' 
+                        : 'border-[#e2e8f0] hover:border-[#1e3a5f]'
                     }`}
                   >
-                    <div className="w-12 h-12 bg-boho-mustard/10 rounded-xl flex items-center justify-center">
-                      <Banknote className="w-6 h-6 text-boho-mustard" />
+                    <div className="w-12 h-12 bg-[#f59e0b]/10 rounded-xl flex items-center justify-center">
+                      <Banknote className="w-6 h-6 text-[#92400e]" />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-medium text-boho-coffee">Transferência Bancária</p>
-                      <p className="text-sm text-boho-brown">Depósito ou transferência</p>
+                      <p className="font-medium text-[#0f172a]">Transferência Bancária</p>
+                      <p className="text-sm text-[#64748b]">Depósito ou transferência</p>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-boho-taupe" />
+                    <ChevronRight className="w-5 h-5 text-[#94a3b8]" />
                   </button>
 
                   <button
                     onClick={() => setSelectedMethod('card')}
                     className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all ${
                       selectedMethod === 'card' 
-                        ? 'border-boho-terracotta bg-boho-terracotta/5' 
-                        : 'border-boho-beige hover:border-boho-terracotta'
+                        ? 'border-[#1e3a5f] bg-[#1e3a5f]/5' 
+                        : 'border-[#e2e8f0] hover:border-[#1e3a5f]'
                     }`}
                   >
-                    <div className="w-12 h-12 bg-boho-coffee/10 rounded-xl flex items-center justify-center">
-                      <CreditCard className="w-6 h-6 text-boho-coffee" />
+                    <div className="w-12 h-12 bg-[#0f172a]/10 rounded-xl flex items-center justify-center">
+                      <CreditCard className="w-6 h-6 text-[#0f172a]" />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-medium text-boho-coffee">Cartão de Crédito/Débito</p>
-                      <p className="text-sm text-boho-brown">Visa, Mastercard</p>
+                      <p className="font-medium text-[#0f172a]">Cartão de Crédito/Débito</p>
+                      <p className="text-sm text-[#64748b]">Visa, Mastercard</p>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-boho-taupe" />
+                    <ChevronRight className="w-5 h-5 text-[#94a3b8]" />
                   </button>
 
                   <button
                     onClick={() => selectedMethod && setPaymentStep('confirm')}
                     disabled={!selectedMethod}
-                    className="w-full py-3 bg-boho-terracotta hover:bg-boho-coffee disabled:opacity-50 text-white rounded-xl font-medium transition-colors mt-4"
+                    className="w-full py-3 bg-[#1e3a5f] hover:bg-[#0f172a] disabled:opacity-50 text-white rounded-xl font-medium transition-colors mt-4"
                   >
                     Continuar
                   </button>
@@ -427,15 +427,15 @@ function MyPaymentsPage() {
 
               {paymentStep === 'confirm' && selectedMethod === 'mpesa' && (
                 <div className="space-y-4">
-                  <div className="bg-boho-sage/10 rounded-xl p-4 flex items-center gap-3">
-                    <Shield className="w-5 h-5 text-boho-sage" />
-                    <p className="text-sm text-boho-coffee">
+                  <div className="bg-[#10b981]/10 rounded-xl p-4 flex items-center gap-3">
+                    <Shield className="w-5 h-5 text-[#065f46]" />
+                    <p className="text-sm text-[#0f172a]">
                       Você receberá um prompt no seu celular para confirmar o pagamento
                     </p>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-boho-coffee mb-2">
+                    <label className="block text-sm font-medium text-[#0f172a] mb-2">
                       Número M-Pesa
                     </label>
                     <input
@@ -443,21 +443,21 @@ function MyPaymentsPage() {
                       value={mpesaPhone}
                       onChange={(e) => setMpesaPhone(e.target.value)}
                       placeholder="+258 84 XXX XXXX"
-                      className="w-full px-4 py-3 bg-boho-cream border border-boho-beige rounded-xl text-boho-coffee focus:outline-none focus:border-boho-terracotta"
+                      className="w-full px-4 py-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl text-[#0f172a] focus:outline-none focus:border-[#1e3a5f]"
                     />
                   </div>
 
                   <div className="flex gap-3">
                     <button
                       onClick={() => setPaymentStep('method')}
-                      className="flex-1 py-3 border border-boho-beige hover:border-boho-terracotta text-boho-coffee rounded-xl font-medium transition-colors"
+                      className="flex-1 py-3 border border-[#e2e8f0] hover:border-[#1e3a5f] text-[#0f172a] rounded-xl font-medium transition-colors"
                     >
                       Voltar
                     </button>
                     <button
                       onClick={processPayment}
                       disabled={!mpesaPhone}
-                      className="flex-1 py-3 bg-boho-terracotta hover:bg-boho-coffee disabled:opacity-50 text-white rounded-xl font-medium transition-colors"
+                      className="flex-1 py-3 bg-[#1e3a5f] hover:bg-[#0f172a] disabled:opacity-50 text-white rounded-xl font-medium transition-colors"
                     >
                       Confirmar Pagamento
                     </button>
@@ -468,11 +468,11 @@ function MyPaymentsPage() {
               {paymentStep === 'processing' && (
                 <div className="text-center py-8">
                   <div className="w-16 h-16 mx-auto mb-4 relative">
-                    <div className="absolute inset-0 border-4 border-boho-beige rounded-full" />
-                    <div className="absolute inset-0 border-4 border-boho-terracotta rounded-full border-t-transparent animate-spin" />
+                    <div className="absolute inset-0 border-4 border-[#e2e8f0] rounded-full" />
+                    <div className="absolute inset-0 border-4 border-[#1e3a5f] rounded-full border-t-transparent animate-spin" />
                   </div>
-                  <p className="text-boho-coffee font-medium">Processando pagamento...</p>
-                  <p className="text-sm text-boho-brown mt-1">
+                  <p className="text-[#0f172a] font-medium">Processando pagamento...</p>
+                  <p className="text-sm text-[#64748b] mt-1">
                     Aguarde a confirmação do {selectedMethod === 'mpesa' ? 'M-Pesa' : 'banco'}
                   </p>
                 </div>
@@ -480,22 +480,22 @@ function MyPaymentsPage() {
 
               {paymentStep === 'success' && (
                 <div className="text-center py-8">
-                  <div className="w-20 h-20 bg-boho-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle className="w-10 h-10 text-boho-sage" />
+                  <div className="w-20 h-20 bg-[#10b981]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle className="w-10 h-10 text-[#065f46]" />
                   </div>
-                  <h4 className="text-xl font-display font-semibold text-boho-coffee mb-2">
+                  <h4 className="text-xl font-bold font-semibold text-[#0f172a] mb-2">
                     Pagamento Confirmado!
                   </h4>
-                  <p className="text-boho-brown mb-6">
+                  <p className="text-[#64748b] mb-6">
                     Seu pagamento de MZN {selectedPayment.amount.toLocaleString('pt-MZ')} foi processado com sucesso.
                   </p>
-                  <div className="bg-boho-cream rounded-xl p-4 mb-6 text-left">
-                    <p className="text-sm text-boho-taupe">Referência:</p>
-                    <p className="font-mono text-boho-coffee">MP240215{Math.floor(Math.random() * 1000000)}</p>
+                  <div className="bg-[#f8fafc] rounded-xl p-4 mb-6 text-left">
+                    <p className="text-sm text-[#94a3b8]">Referência:</p>
+                    <p className="font-mono text-[#0f172a]">MP240215{Math.floor(Math.random() * 1000000)}</p>
                   </div>
                   <button
                     onClick={() => setShowPaymentModal(false)}
-                    className="w-full py-3 bg-boho-terracotta hover:bg-boho-coffee text-white rounded-xl font-medium transition-colors"
+                    className="w-full py-3 bg-[#1e3a5f] hover:bg-[#0f172a] text-white rounded-xl font-medium transition-colors"
                   >
                     Concluir
                   </button>

@@ -1,19 +1,37 @@
 import { Outlet, createRootRoute, Link, useNavigate, useLocation } from '@tanstack/react-router'
 import { 
-  Home, FileText, CreditCard, Settings, Plus, LogOut, 
-  LayoutDashboard, Users, Receipt, BarChart3, User,
-  Package, Store, Box
+  LayoutDashboard, FileText, CreditCard, Settings, LogOut, 
+  Receipt, BarChart3, User,
+  Package, Box
 } from 'lucide-react'
 import { NotificacoesDropdown } from '@/components/notificacoes-dropdown'
 import { useAuth } from '@/contexts/auth-context'
 import { useEffect } from 'react'
 
-// Rotas públicas que não requerem autenticação
-const PUBLIC_ROUTES = ['/', '/login', '/register']
+const PUBLIC_ROUTES = ['/', '/login', '/register', '/validar']
 
 export const Route = createRootRoute({
   component: RootComponent,
 })
+
+function NavLink({ to, icon, label }: { to: string; icon: React.ReactNode; label: string }) {
+  const location = useLocation()
+  const isActive = location.pathname === to
+  
+  return (
+    <Link
+      to={to}
+      className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+        isActive 
+          ? 'bg-[#dbeafe] text-[#1e3a5f] font-medium' 
+          : 'text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
+      }`}
+    >
+      {icon}
+      <span>{label}</span>
+    </Link>
+  )
+}
 
 function RootComponent() {
   const { user, isAuthenticated, logout } = useAuth()
@@ -23,130 +41,88 @@ function RootComponent() {
   const currentPath = location.pathname
   const isPublicRoute = PUBLIC_ROUTES.includes(currentPath)
 
-  // Redirecionar para login se não estiver autenticado e não for rota pública
   useEffect(() => {
     if (!isAuthenticated && !isPublicRoute) {
       navigate({ to: '/login' })
     }
   }, [isAuthenticated, isPublicRoute, navigate])
 
-  // Se for rota pública, renderiza sem o layout de dashboard
   if (isPublicRoute) {
     return <Outlet />
   }
 
-  // Se não estiver autenticado e não for rota pública, não renderiza nada
   if (!isAuthenticated) {
     return null
   }
 
-  const isAdmin = user?.role === 'ADMIN'
+  const nomeEmpresa = user?.empresa?.nome || 'Empresa'
 
   return (
-    <div className="min-h-screen flex bg-boho-cream">
-      {/* Sidebar */}
-      <aside className="w-72 bg-white border-r border-boho-beige flex flex-col">
-        {/* Logo */}
-        <div className="p-8 border-b border-boho-beige">
+    <div className="min-h-screen flex bg-[#f8fafc]">
+      <aside className="w-72 bg-white border-r border-[#e2e8f0] flex flex-col fixed left-0 top-0 h-screen z-40">
+        <div className="p-6 border-b border-[#e2e8f0]">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-boho-terracotta to-boho-sage rounded-xl flex items-center justify-center shadow-boho">
-              <LayoutDashboard className="w-6 h-6 text-white" />
+            <div className="w-10 h-10 bg-[#1e3a5f] rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/20">
+              <LayoutDashboard className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-display font-bold text-boho-coffee">FISCAL.MZ</h1>
-              <p className="text-xs text-boho-brown">{isAdmin ? 'Administração' : 'Portal do Cliente'}</p>
+              <h1 className="text-lg font-bold text-[#0f172a]">FISCAL.MZ</h1>
+              <p className="text-xs text-[#64748b] truncate max-w-[180px]" title={nomeEmpresa}>
+                {nomeEmpresa}
+              </p>
             </div>
           </Link>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 p-6 space-y-2 overflow-y-auto">
-          <p className="px-4 text-xs font-semibold text-boho-taupe uppercase tracking-wider mb-4">
+        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+          <p className="px-3 text-xs font-semibold text-[#94a3b8] uppercase tracking-wider mb-3">
             Menu Principal
           </p>
-          
-          {isAdmin ? (
-            <>
-              <NavLink to="/admin/dashboard" icon={<Home size={20} />} label="Dashboard" />
-              <NavLink to="/clients" icon={<Users size={20} />} label="Clientes" />
-              <NavLink to="/products" icon={<Package size={20} />} label="Produtos" />
-              <NavLink to="/stock" icon={<Box size={20} />} label="Stock" />
-              <NavLink to="/quotes" icon={<FileText size={20} />} label="Cotações" />
-              <NavLink to="/payments" icon={<CreditCard size={20} />} label="Pagamentos" />
-              <NavLink to="/fiscal" icon={<Receipt size={20} />} label="Documentos Fiscais" />
-              <NavLink to="/reports" icon={<BarChart3 size={20} />} label="Relatórios" />
-            </>
-          ) : (
-            // Client Navigation
-            <>
-              <NavLink to="/dashboard" icon={<Home size={20} />} label="Dashboard" />
-              <NavLink to="/products" icon={<Store size={20} />} label="Catálogo" />
-              <NavLink to="/my-quotes" icon={<FileText size={20} />} label="Minhas Cotações" />
-              <NavLink to="/my-payments" icon={<CreditCard size={20} />} label="Meus Pagamentos" />
-              <NavLink to="/my-documents" icon={<Receipt size={20} />} label="Meus Documentos" />
-            </>
-          )}
+          <NavLink to="/" icon={<LayoutDashboard size={18} />} label="Dashboard" />
+          <NavLink to="/quotes" icon={<FileText size={18} />} label="Cotações B2B" />
+          <NavLink to="/products" icon={<Package size={18} />} label="Artigos" />
+          <NavLink to="/stock" icon={<Box size={18} />} label="Stock" />
+          <NavLink to="/clients" icon={<Receipt size={18} />} label="Clientes" />
+          <NavLink to="/payments" icon={<CreditCard size={18} />} label="Pagamentos" />
+          <NavLink to="/fiscal" icon={<BarChart3 size={18} />} label="Fiscal" />
+          <NavLink to="/reports" icon={<BarChart3 size={18} />} label="Relatórios" />
 
-          <div className="pt-6 mt-6 border-t border-boho-beige">
-            <p className="px-4 text-xs font-semibold text-boho-taupe uppercase tracking-wider mb-4">
+          <div className="pt-4 mt-4 border-t border-[#e2e8f0]">
+            <p className="px-3 text-xs font-semibold text-[#94a3b8] uppercase tracking-wider mb-3">
               Configurações
             </p>
-            <NavLink to="/settings" icon={<Settings size={20} />} label="Configurações" />
-            <NavLink to="/profile" icon={<User size={20} />} label="Perfil" />
+            <NavLink to="/settings" icon={<Settings size={18} />} label="Configurações" />
+            <NavLink to="/profile" icon={<User size={18} />} label="Perfil" />
           </div>
         </nav>
 
-        {/* User Profile */}
-        <div className="p-6 border-t border-boho-beige">
-          <div className="flex items-center gap-3 mb-4">
+        <div className="p-4 border-t border-[#e2e8f0]">
+          <div className="flex items-center gap-3 p-3 bg-[#f8fafc] rounded-xl mb-3">
             <img 
-              src={user?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.nome || '')}&background=C67B5C&color=fff`}
+              src={user?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.nome || '')}&background=1e3a5f&color=fff`}
               alt={user?.nome}
-              className="w-12 h-12 rounded-full border-2 border-boho-beige"
+              className="w-10 h-10 rounded-full"
             />
             <div className="flex-1 min-w-0">
-              <p className="font-medium text-boho-coffee truncate">{user?.nome}</p>
-              <p className="text-xs text-boho-brown truncate">{user?.email}</p>
+              <p className="font-medium text-[#0f172a] text-sm truncate">{user?.nome}</p>
+              <p className="text-xs text-[#64748b] truncate">{user?.role}</p>
             </div>
             <NotificacoesDropdown />
           </div>
           
-          {isAdmin && (
-            <Link
-              to="/quotes/new"
-              className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-gradient-to-r from-boho-terracotta to-boho-mustard hover:opacity-90 text-white rounded-xl font-medium transition-all shadow-boho"
-            >
-              <Plus size={20} />
-              Nova Cotação
-            </Link>
-          )}
-          
           <button
             onClick={logout}
-            className="flex items-center justify-center gap-2 w-full mt-3 py-3 px-4 border border-boho-stone hover:border-boho-terracotta text-boho-brown hover:text-boho-terracotta rounded-xl font-medium transition-all"
+            className="flex items-center justify-center gap-2 w-full py-2.5 px-4 border border-[#e2e8f0] hover:border-[#cbd5e1] hover:bg-[#f8fafc] text-[#64748b] hover:text-[#475569] rounded-xl font-medium transition-all text-sm"
           >
-            <LogOut size={18} />
+            <LogOut size={16} />
             Sair
           </button>
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 ml-72 overflow-auto">
         <Outlet />
       </main>
     </div>
-  )
-}
-
-function NavLink({ to, icon, label }: { to: string; icon: React.ReactNode; label: string }) {
-  return (
-    <Link
-      to={to}
-      className="flex items-center gap-3 px-4 py-3 rounded-xl text-boho-brown hover:text-boho-coffee hover:bg-boho-sand transition-all [&.active]:bg-boho-terracotta/10 [&.active]:text-boho-terracotta font-medium"
-    >
-      {icon}
-      <span>{label}</span>
-    </Link>
   )
 }

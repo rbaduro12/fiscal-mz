@@ -64,15 +64,15 @@ export class CreateQuoteHandler {
       }
     }
 
-    // Calcular totais
+    // Calcular totais e buscar códigos dos artigos
     let subtotal = 0;
     let totalIva = 0;
 
-    const itensCalculados = itens.map((item) => {
+    const itensCalculados = await Promise.all(itens.map(async (item) => {
       const quantidade = Number(item.quantidade);
       const precoUnitario = Number(item.precoUnitario);
       const desconto = Number(item.desconto || 0);
-      const taxaIva = Number(item.taxaIva || 16);
+      const taxaIva = Number(item.taxaIva || 17); // IVA padrão Moçambique: 17%
 
       const valorDesconto = (quantidade * precoUnitario * desconto) / 100;
       const valorSemIva = quantidade * precoUnitario - valorDesconto;
@@ -82,12 +82,19 @@ export class CreateQuoteHandler {
       subtotal += valorSemIva;
       totalIva += valorIva;
 
+      // Buscar código do artigo
+      const artigo = await this.artigoRepo.findOne({
+        where: { id: item.artigoId },
+        select: ['codigo'],
+      });
+
       return {
         ...item,
+        codigo: artigo?.codigo || 'SEM_CODIGO',
         totalLinha,
         ivaLinha: valorIva,
       };
-    });
+    }));
 
     const total = subtotal + totalIva;
 
