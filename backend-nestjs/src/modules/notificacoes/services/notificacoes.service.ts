@@ -28,4 +28,12 @@ export class NotificacoesService {
   async marcarComoLida(id: string): Promise<void> {
     await this.repo.update(id, { lida: true, dataLeitura: new Date() });
   }
+
+  async marcarTodasComoLidas(empresaId: string): Promise<{ affected?: number }> {
+    const result = await this.repo.update(
+      { empresaDestinatarioId: empresaId, lida: false },
+      { lida: true, dataLeitura: new Date() }
+    );
+    return { affected: result.affected };
+  }
 }

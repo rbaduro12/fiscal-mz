@@ -24,7 +24,7 @@ export interface CriarCotacaoInput {
 export interface Cotacao {
   id: string
   numero: string
-  status: 'RASCUNHO' | 'ENVIADA' | 'ACEITE' | 'REJEITADA' | 'CONVERTIDA' | 'EXPIRADA'
+  status: 'RASCUNHO' | 'SOLICITADA' | 'ENVIADA' | 'ACEITE' | 'REJEITADA' | 'CONVERTIDA' | 'EXPIRADA'
   tenantId: string
   vendedorId: string
   clienteId: string

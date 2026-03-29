@@ -3,35 +3,37 @@ import { Bell, Check, CheckCheck, ExternalLink, Package, FileText, CreditCard, A
 import { useNotificacoesWebSocket, useNotificacoes, TipoNotificacao } from '@/hooks/use-notificacoes'
 import { api } from '@/lib/api'
 import { useQueryClient } from '@tanstack/react-query'
+import { Link, useNavigate } from '@tanstack/react-router'
 
 const iconesPorTipo: Record<TipoNotificacao, React.ReactNode> = {
-  COTACAO_RECEBIDA: <FileText className="w-5 h-5 text-[#1e40af]" />,
-  COTACAO_ACEITE: <Check className="w-5 h-5 text-[#065f46]" />,
-  COTACAO_REJEITADA: <AlertTriangle className="w-5 h-5 text-[#991b1b]" />,
-  PROFORMA_EMITIDA: <FileText className="w-5 h-5 text-[#1e40af]" />,
-  PAGAMENTO_CONFIRMADO: <CreditCard className="w-5 h-5 text-[#065f46]" />,
-  FACTURA_EMITIDA: <FileText className="w-5 h-5 text-[#92400e]" />,
-  STOCK_BAIXO: <Package className="w-5 h-5 text-[#92400e]" />,
-  DOCUMENTO_VENCIDO: <AlertTriangle className="w-5 h-5 text-[#991b1b]" />,
-  SISTEMA: <Info className="w-5 h-5 text-[#1e40af]" />,
+  COTACAO_RECEBIDA: <FileText className="w-5 h-5 text-blue-600" />,
+  COTACAO_ACEITE: <Check className="w-5 h-5 text-emerald-600" />,
+  COTACAO_REJEITADA: <AlertTriangle className="w-5 h-5 text-rose-600" />,
+  PROFORMA_EMITIDA: <FileText className="w-5 h-5 text-indigo-600" />,
+  PAGAMENTO_CONFIRMADO: <CreditCard className="w-5 h-5 text-emerald-600" />,
+  FACTURA_EMITIDA: <FileText className="w-5 h-5 text-amber-600" />,
+  STOCK_BAIXO: <Package className="w-5 h-5 text-amber-600" />,
+  DOCUMENTO_VENCIDO: <AlertTriangle className="w-5 h-5 text-rose-600" />,
+  SISTEMA: <Info className="w-5 h-5 text-blue-600" />,
 }
 
 const coresPorTipo: Record<TipoNotificacao, string> = {
-  COTACAO_RECEBIDA: 'bg-[#dbeafe] border-[#93c5fd]',
-  COTACAO_ACEITE: 'bg-[#d1fae5] border-[#6ee7b7]',
-  COTACAO_REJEITADA: 'bg-[#fee2e2] border-[#fca5a5]',
-  PROFORMA_EMITIDA: 'bg-[#dbeafe] border-[#93c5fd]',
-  PAGAMENTO_CONFIRMADO: 'bg-[#d1fae5] border-[#6ee7b7]',
-  FACTURA_EMITIDA: 'bg-[#fef3c7] border-[#fcd34d]',
-  STOCK_BAIXO: 'bg-[#fef3c7] border-[#fcd34d]',
-  DOCUMENTO_VENCIDO: 'bg-[#fee2e2] border-[#fca5a5]',
-  SISTEMA: 'bg-[#dbeafe] border-[#93c5fd]',
+  COTACAO_RECEBIDA: 'bg-blue-50 border-blue-200',
+  COTACAO_ACEITE: 'bg-emerald-50 border-emerald-200',
+  COTACAO_REJEITADA: 'bg-rose-50 border-rose-200',
+  PROFORMA_EMITIDA: 'bg-indigo-50 border-indigo-200',
+  PAGAMENTO_CONFIRMADO: 'bg-emerald-50 border-emerald-200',
+  FACTURA_EMITIDA: 'bg-amber-50 border-amber-200',
+  STOCK_BAIXO: 'bg-amber-50 border-amber-200',
+  DOCUMENTO_VENCIDO: 'bg-rose-50 border-rose-200',
+  SISTEMA: 'bg-blue-50 border-blue-200',
 }
 
 export function NotificacoesDropdown() {
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
   
   const { 
     connected, 
@@ -41,7 +43,7 @@ export function NotificacoesDropdown() {
     marcarTodasComoLidas 
   } = useNotificacoesWebSocket()
   
-  const { data: todasNotificacoes } = useNotificacoes({ limite: 20 })
+  const { data: todasNotificacoes } = useNotificacoes({ limite: 15 })
   
   // Fechar ao clicar fora
   useEffect(() => {
@@ -50,12 +52,12 @@ export function NotificacoesDropdown() {
         setIsOpen(false)
       }
     }
-    
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
   
-  const handleMarcarComoLida = async (id: string) => {
+  const handleMarcarComoLida = async (id: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
     try {
       await api.post(`/notificacoes/${id}/lida`)
       marcarComoLida(id)
@@ -75,6 +77,12 @@ export function NotificacoesDropdown() {
     }
   }
   
+  const handleNavegarParaAcao = (url: string, id: string) => {
+    handleMarcarComoLida(id);
+    setIsOpen(false);
+    navigate({ to: url });
+  }
+
   const formatarData = (data: string) => {
     const date = new Date(data)
     const agora = new Date()
@@ -85,10 +93,10 @@ export function NotificacoesDropdown() {
     const dias = Math.floor(diff / 86400000)
     
     if (minutos < 1) return 'Agora'
-    if (minutos < 60) return `${minutos}min atrás`
-    if (horas < 24) return `${horas}h atrás`
-    if (dias < 7) return `${dias}d atrás`
-    return date.toLocaleDateString('pt-MZ')
+    if (minutos < 60) return `${minutos}m`
+    if (horas < 24) return `${horas}h`
+    if (dias < 7) return `${dias}d`
+    return date.toLocaleDateString('pt-MZ', { day: '2-digit', month: 'short' })
   }
   
   const notificacoes = isOpen ? (todasNotificacoes || notificacoesNaoLidas) : []
@@ -97,120 +105,111 @@ export function NotificacoesDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 text-[#64748b] hover:text-[#0f172a] transition-colors rounded-lg hover:bg-[#f1f5f9]"
+        className={`relative p-2.5 transition-all duration-300 rounded-xl hover:bg-slate-100 ${isOpen ? 'bg-slate-100 text-slate-900 shadow-inner' : 'text-slate-500 hover:text-slate-800'}`}
+        aria-label="Abrir notificações"
       >
-        <Bell size={20} />
+        <Bell size={22} className={contador > 0 ? "animate-[wiggle_1s_ease-in-out_infinite]" : ""} />
         
-        {/* Badge de contador */}
         {contador > 0 && (
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#991b1b] text-white text-xs font-bold rounded-full flex items-center justify-center animate-pulse">
+          <span className="absolute -top-1 -right-1.5 min-w-[20px] h-5 px-1 bg-rose-500 border-2 border-white text-white text-[10px] font-bold rounded-full flex items-center justify-center transform scale-100 transition-transform">
             {contador > 9 ? '9+' : contador}
           </span>
         )}
         
-        {/* Indicador de conexão */}
-        <span className={`absolute bottom-0 right-0 w-2 h-2 rounded-full ${
-          connected ? 'bg-[#065f46]' : 'bg-[#991b1b]'
+        <span className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-white transition-colors duration-500 ${
+          connected ? 'bg-emerald-500' : 'bg-rose-500'
         }`} />
       </button>
       
-      {/* Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-96 bg-white rounded-xl shadow-sm border border-[#e2e8f0] z-50 overflow-hidden">
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#e2e8f0] bg-[#f8fafc]">
+        <div className="absolute right-0 top-full mt-3 w-96 max-w-[calc(100vw-2rem)] bg-white/80 backdrop-blur-xl rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] border border-white/40 z-50 overflow-hidden ring-1 ring-slate-900/5 origin-top-right transform transition-all">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100/50 bg-white/50">
             <div>
-              <h3 className="font-bold text-[#0f172a]">Notificações</h3>
-              <p className="text-xs text-[#64748b]">
-                {connected ? '🟢 Em tempo real' : '🔴 Desconectado'}
-              </p>
+              <h3 className="text-base font-bold text-slate-800 tracking-tight">Notificações</h3>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-emerald-500' : 'bg-rose-500'} animate-pulse`} />
+                <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+                  {connected ? 'Ao Vivo' : 'Desconectado'}
+                </p>
+              </div>
             </div>
-            {contador > 0 && (
-              <button
-                onClick={handleMarcarTodasComoLidas}
-                className="flex items-center gap-1 px-3 py-1.5 text-sm text-[#1e3a5f] hover:bg-[#1e3a5f]/10 rounded-lg transition-colors"
-              >
-                <CheckCheck size={16} />
-                Marcar todas
-              </button>
-            )}
+            
+            <div className="flex gap-2">
+              {contador > 0 && (
+                <button
+                  onClick={handleMarcarTodasComoLidas}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50/50 hover:bg-blue-100 rounded-lg transition-colors"
+                >
+                  <CheckCheck size={14} /> Lidas
+                </button>
+              )}
+            </div>
           </div>
           
-          {/* Lista */}
-          <div className="max-h-96 overflow-y-auto">
+          <div className="max-h-[60vh] overflow-y-auto no-scrollbar scroll-smooth bg-slate-50/30">
             {notificacoes.length === 0 ? (
-              <div className="py-12 text-center">
-                <Bell className="w-12 h-12 text-[#64748b] mx-auto mb-3" />
-                <p className="text-[#64748b]">Sem notificações</p>
+              <div className="py-16 text-center select-none">
+                <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Bell className="w-8 h-8 text-slate-300" />
+                </div>
+                <h4 className="text-slate-800 font-medium mb-1">Tudo limpo!</h4>
+                <p className="text-sm text-slate-500">Não há novas notificações no seu radar.</p>
               </div>
             ) : (
-              notificacoes.map((notificacao) => (
-                <div
-                  key={notificacao.id}
-                  className={`flex gap-3 p-4 border-b border-[#e2e8f0] hover:bg-[#f8fafc] transition-colors ${
-                    !notificacao.lida ? 'bg-[#f8fafc]' : ''
-                  } ${coresPorTipo[notificacao.tipo]}`}
-                >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white border border-[#e2e8f0] flex items-center justify-center">
-                    {iconesPorTipo[notificacao.tipo]}
-                  </div>
-                  
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className={`font-medium text-[#0f172a] text-sm ${
-                        !notificacao.lida ? 'font-bold' : ''
-                      }`}>
-                        {notificacao.titulo}
-                      </h4>
-                      <span className="text-xs text-[#64748b] whitespace-nowrap">
-                        {formatarData(notificacao.createdAt)}
-                      </span>
+              <div className="flex flex-col">
+                {notificacoes.map((notificacao) => (
+                  <div
+                    key={notificacao.id}
+                    className={`group relative flex gap-4 p-4 border-b border-slate-100/50 transition-all duration-200 cursor-pointer ${
+                      !notificacao.lida 
+                        ? 'bg-white hover:bg-slate-50' 
+                        : 'bg-slate-50/50 hover:bg-slate-50 opacity-80'
+                    }`}
+                    onClick={() => notificacao.acaoUrl ? handleNavegarParaAcao(notificacao.acaoUrl, notificacao.id) : handleMarcarComoLida(notificacao.id)}
+                  >
+                    {!notificacao.lida && (
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-500 rounded-r-full" />
+                    )}
+                    
+                    <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center border shadow-sm ${coresPorTipo[notificacao.tipo]}`}>
+                      {iconesPorTipo[notificacao.tipo]}
                     </div>
                     
-                    <p className="text-sm text-[#64748b] mt-1 line-clamp-2">
-                      {notificacao.mensagem}
-                    </p>
-                    
-                    <div className="flex items-center gap-2 mt-2">
-                      {notificacao.acaoUrl && (
-                        <a
-                          href={notificacao.acaoUrl}
-                          className="inline-flex items-center gap-1 text-xs text-[#1e3a5f] hover:underline"
-                          onClick={() => handleMarcarComoLida(notificacao.id)}
-                        >
-                          {notificacao.acaoTexto || 'Ver'}
-                          <ExternalLink size={12} />
-                        </a>
-                      )}
+                    <div className="flex-1 min-w-0 pt-0.5">
+                      <div className="flex items-start justify-between gap-3 mb-1">
+                        <h4 className={`text-sm truncate pr-4 ${!notificacao.lida ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}`}>
+                          {notificacao.titulo}
+                        </h4>
+                        <span className="text-[10px] font-semibold text-slate-400 whitespace-nowrap mt-0.5">
+                          {formatarData(notificacao.createdAt)}
+                        </span>
+                      </div>
                       
-                      {!notificacao.lida && (
-                        <button
-                          onClick={() => handleMarcarComoLida(notificacao.id)}
-                          className="inline-flex items-center gap-1 text-xs text-[#64748b] hover:text-[#0f172a]"
-                        >
-                          <Check size={12} />
-                          Marcar como lida
-                        </button>
+                      <p className={`text-xs leading-relaxed line-clamp-2 ${!notificacao.lida ? 'text-slate-600' : 'text-slate-500'}`}>
+                        {notificacao.mensagem}
+                      </p>
+                      
+                      {notificacao.acaoUrl && (
+                        <div className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-blue-600 group-hover:text-blue-700 transition-colors">
+                          <span>{notificacao.acaoTexto || 'Ver Detalhes'}</span>
+                          <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -translate-x-1 group-hover:translate-x-0" />
+                        </div>
                       )}
                     </div>
                   </div>
-                  
-                  {!notificacao.lida && (
-                    <div className="flex-shrink-0 w-2 h-2 bg-[#1e3a5f] rounded-full mt-2" />
-                  )}
-                </div>
-              ))
+                ))}
+              </div>
             )}
           </div>
           
-          {/* Footer */}
-          <div className="px-4 py-2 border-t border-[#e2e8f0] bg-[#f8fafc] text-center">
-            <button
+          <div className="px-5 py-3 border-t border-slate-100/50 bg-white/80">
+            <Link
+              to="/notificacoes"
               onClick={() => setIsOpen(false)}
-              className="text-sm text-[#64748b] hover:text-[#0f172a] transition-colors"
+              className="w-full flex items-center justify-center py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
             >
-              Fechar
-            </button>
+              Ver todas as notificações no painel central
+            </Link>
           </div>
         </div>
       )}

@@ -106,6 +106,17 @@ export class CotacoesController {
     return this.generateProformaHandler.execute(command);
   }
 
+  @Patch('cotacoes/:id/responder')
+  async responderCotacao(
+    @Param('id') id: string,
+    @CurrentUser() user: any,
+  ) {
+    // A simple endpoint to move SOLICITADA to ENVIADA by the supplier
+    // In a real scenario, this would accept the modified items prices payload
+    // Here we just transition the state directly using the service
+    return this.cotacoesService.responderCotacao(id, user.empresaId);
+  }
+
   // ==================== PAGAMENTOS ====================
 
   @Post('proformas/:id/pay')

@@ -8,6 +8,8 @@ import { GenerateProformaCommand } from '../impl/generate-proforma.command';
 import { NotificacoesGateway } from '../../../notificacoes/gateways/notificacoes.gateway';
 import { TipoNotificacao } from '../../../notificacoes/entities/notificacao.entity';
 
+import { GenerateProformaHandler } from './generate-proforma.handler';
+
 @Injectable()
 export class AcceptQuoteHandler {
   constructor(
@@ -17,6 +19,7 @@ export class AcceptQuoteHandler {
     private eventStore: Repository<EventStore>,
     private dataSource: DataSource,
     private notificacoesGateway: NotificacoesGateway,
+    private generateProformaHandler: GenerateProformaHandler,
   ) {}
 
   async execute(command: AcceptQuoteCommand): Promise<Cotacao> {
@@ -113,9 +116,10 @@ export class AcceptQuoteHandler {
         setImmediate(async () => {
           try {
             const proformaCmd = new GenerateProformaCommand(saved.id, cotacao.tenantId);
-            // Chamar handler de proforma
+            await this.generateProformaHandler.execute(proformaCmd);
+            console.log(`[B2B] Proforma gerada automaticamente para a cotação ${saved.numero}`);
           } catch (error) {
-            console.error('Erro ao gerar proforma:', error);
+            console.error('[B2B] Erro ao gerar proforma:', error);
           }
         });
       }

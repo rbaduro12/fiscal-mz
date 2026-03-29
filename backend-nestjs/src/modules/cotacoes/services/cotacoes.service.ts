@@ -153,6 +153,34 @@ export class CotacoesService {
     return cotacao;
   }
 
+  async responderCotacao(id: string, fornecedorId: string) {
+    const cotacao = await this.cotacaoRepo.findOne({ where: { id, tenantId: fornecedorId } });
+    if (!cotacao) throw new NotFoundException('Cotação não encontrada ou não autorizada');
+    
+    if (cotacao.status !== CotacaoStatus.SOLICITADA) {
+      throw new Error('Apenas cotações SOLICITADAS podem ser respondidas');
+    }
+
+    cotacao.status = CotacaoStatus.ENVIADA;
+    const saved = await this.cotacaoRepo.save(cotacao);
+
+    // Notificar cliente via WebSocket
+    try {
+      await this.notificacoesGateway.enviarNotificacaoParaEmpresa(saved.clienteId, {
+        tipo: TipoNotificacao.COTACAO_RECEBIDA,
+        titulo: 'Cotação Respondida',
+        mensagem: `A cotação ${saved.numero} foi orçada e enviada pelo Fornecedor.`,
+        documentoId: saved.id,
+        acaoUrl: `/quotes/${saved.id}`,
+        acaoTexto: 'Ver Cotação',
+      });
+    } catch (e) {
+      console.log('Notificação não enviada:', e.message);
+    }
+    
+    return saved;
+  }
+
   async getWalletBalance(tenantId: string) {
     // Calcular saldo disponível baseado em pagamentos concluídos
     // menos saques já efetuados

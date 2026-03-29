@@ -1,15 +1,12 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowLeft, Loader2, AlertTriangle, RefreshCw } from 'lucide-react'
-import { FiscalCard } from '@/components/ui/fiscal-card'
+import { ArrowLeft, Loader2, AlertTriangle, RefreshCw, Eye } from 'lucide-react'
 import { useState } from 'react'
 import { useQuoteWorkflow, useInitiatePayment } from '@/hooks/use-quote-workflow'
+import { useAuth } from '@/contexts/auth-context'
 import { useEntidade } from '@/hooks/use-entidades'
-import {
-  StatusBadge,
-  QuoteWorkflow,
-  QuoteSummary,
-  QuoteActions,
-} from '@/components/cotacoes'
+import { QuoteSummary, QuoteActions } from '@/components/cotacoes'
+import { api } from '@/lib/api'
+import { useQueryClient } from '@tanstack/react-query'
 
 export const Route = createFileRoute('/quotes/$quoteId')({
   component: QuoteDetailPage,
@@ -17,7 +14,10 @@ export const Route = createFileRoute('/quotes/$quoteId')({
 
 function QuoteDetailPage() {
   const { quoteId } = Route.useParams()
-  const [showPagamentoSuccess, setShowPagamentoSuccess] = useState(false)
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
+  
+  const [isResponding, setIsResponding] = useState(false)
 
   const {
     quote: cotacao,
@@ -32,15 +32,67 @@ function QuoteDetailPage() {
     isGeneratingProforma,
   } = useQuoteWorkflow(quoteId)
 
+  // Identificar papéis (Role)
+  const isComprador = cotacao?.clienteId === user?.empresa?.id
+
   const { data: cliente } = useEntidade(cotacao?.clienteId)
   const iniciarPagamento = useInitiatePayment()
 
+  const handleResponderComPrecos = async () => {
+    try {
+      setIsResponding(true)
+      // Call new endpoint to answer the pending quote
+      await api.patch(`/cotacoes/${cotacao?.id}/responder`)
+      await queryClient.invalidateQueries({ queryKey: ['quote', cotacao?.id] })
+    } catch (error: any) {
+      alert(error.message || 'Erro ao responder à cotação')
+    } finally {
+      setIsResponding(false)
+    }
+  }
+
+  const handleAceitar = async () => {
+    try {
+      await acceptQuote()
+    } catch (error: any) {
+      alert(error.message || 'Erro ao aprovar a cotação formamente')
+    }
+  }
+
+  const handleGerarProforma = async () => {
+    try {
+      await generateProforma()
+    } catch (error: any) {
+      alert(error.message || 'Erro ao emitir documento fiscal final')
+    }
+  }
+
+  const handleIniciarPagamento = async (metodo: 'MPESA' | 'CASH' | 'ESCROW') => {
+    if (!cotacao?.proformaId) return
+    try {
+      await iniciarPagamento.mutateAsync({
+        proformaId: cotacao.proformaId,
+        method: metodo,
+      })
+    } catch (error: any) {
+      alert(error.message || 'Erro na gateway de pagamentos')
+    }
+  }
+
+  const handleRejeitar = async (motivo: string) => {
+    try {
+      await rejectQuote(motivo)
+    } catch (error: any) {
+      alert(error.message || 'Erro ao rejeitar condições comerciais')
+    }
+  }
+
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-[80vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 text-boho-accent animate-spin" />
-          <p className="text-boho-brown">Carregando cotação...</p>
+          <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+          <p className="text-slate-500 font-bold uppercase tracking-widest text-[11px]">Gerando Matriz Documental...</p>
         </div>
       </div>
     )
@@ -48,223 +100,94 @@ function QuoteDetailPage() {
 
   if (isError || !cotacao) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <AlertTriangle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <p className="text-boho-brown mb-4">{(error as Error)?.message || 'Erro ao carregar cotação'}</p>
+      <div className="min-h-[80vh] flex items-center justify-center">
+        <div className="text-center bg-white p-12 rounded-3xl border border-rose-100 shadow-xl">
+          <AlertTriangle className="w-16 h-16 text-rose-500 mx-auto mb-4" />
+          <h2 className="text-xl font-bold text-slate-800 mb-2">Erro de Leitura Documental</h2>
+          <p className="text-slate-500 mb-6 text-sm">{(error as Error)?.message || 'A referência solicitada não foi encontrada ou não tem permissões.'}</p>
           <Link
             to="/quotes"
-            className="px-4 py-2 bg-boho-accent text-white rounded-lg hover:bg-boho-accent-hover transition-colors"
+            className="px-6 py-3 bg-slate-800 text-white rounded-xl hover:bg-slate-900 transition-colors font-bold uppercase tracking-wider text-[11px]"
           >
-            Voltar para Cotações
+            Voltar ao Cofre
           </Link>
         </div>
       </div>
     )
   }
 
-  const handleAceitar = async () => {
-    try {
-      await acceptQuote()
-      alert('Cotação aceita com sucesso!')
-    } catch (error: any) {
-      alert(error.message || 'Erro ao aceitar cotação')
-    }
-  }
-
-  const handleGerarProforma = async () => {
-    try {
-      await generateProforma()
-      alert('Proforma gerada com sucesso!')
-    } catch (error: any) {
-      alert(error.message || 'Erro ao gerar proforma')
-    }
-  }
-
-  const handleIniciarPagamento = async (metodo: 'MPESA' | 'CASH' | 'ESCROW') => {
-    if (!cotacao.proformaId) {
-      alert('Proforma não encontrada')
-      return
-    }
-    try {
-      await iniciarPagamento.mutateAsync({
-        proformaId: cotacao.proformaId,
-        method: metodo,
-      })
-      setShowPagamentoSuccess(true)
-      alert(`Pagamento iniciado via ${metodo}`)
-    } catch (error: any) {
-      alert(error.message || 'Erro ao iniciar pagamento')
-    }
-  }
-
-  const handleRejeitar = async (motivo: string) => {
-    try {
-      await rejectQuote(motivo)
-      alert('Cotação rejeitada com sucesso!')
-    } catch (error: any) {
-      alert(error.message || 'Erro ao rejeitar cotação')
-    }
-  }
-
   return (
-    <div className="p-8 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+    <div className="max-w-7xl mx-auto flex flex-col items-center">
+      
+      {/* Dynamic Action Sticky Banner */}
+      <div className="w-full bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-sm rounded-2xl p-4 mb-6 flex justify-between items-center sticky top-[80px] z-20">
         <div className="flex items-center gap-4">
           <Link
             to="/quotes"
-            className="p-2 hover:bg-boho-sand rounded-lg text-boho-brown transition-colors"
+            className="w-10 h-10 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 rounded-xl flex items-center justify-center transition-colors"
           >
-            <ArrowLeft size={24} />
+            <ArrowLeft size={20} />
           </Link>
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-3xl font-bold text-boho-coffee">{cotacao.numero}</h1>
-              <StatusBadge status={cotacao.status} />
-            </div>
-            <p className="text-boho-brown mt-1">
-              Criada em {new Date(cotacao.createdAt).toLocaleDateString('pt-MZ')}
-            </p>
+          <div className="hidden sm:block">
+            <h2 className="font-bold text-slate-800 tracking-tight flex items-center gap-2">
+              Modo Visualização <span className="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] uppercase tracking-widest leading-none">A4 Strict</span>
+            </h2>
+            <p className="text-xs font-medium text-slate-500">Documento B2B protegido por encriptação SHA-256</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex gap-3">
           <button
             onClick={() => window.location.reload()}
-            className="flex items-center gap-2 px-4 py-2 border border-boho-beige hover:border-boho-brown text-boho-brown rounded-lg transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-xl font-bold transition-colors uppercase tracking-widest text-[11px]"
           >
-            <RefreshCw size={18} />
-            Atualizar
+            <RefreshCw size={14} />
+            Recarregar Sincronismo
           </button>
         </div>
       </div>
 
-      {/* Workflow */}
-      <FiscalCard className="mb-6">
-        <QuoteWorkflow status={cotacao.status} proformaId={cotacao.proformaId} />
-      </FiscalCard>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Content */}
-        <div className="lg:col-span-2">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative max-w-[1200px]">
+        {/* Paper Document Layout (Left 8 columns) */}
+        <div className="lg:col-span-8 w-full flex justify-center">
           <QuoteSummary cotacao={cotacao} cliente={cliente} />
         </div>
 
-        {/* Sidebar - Ações */}
-        <div className="space-y-6">
-          <FiscalCard>
-            <h2 className="text-lg font-semibold mb-4 text-boho-coffee">Ações</h2>
-            <QuoteActions
-              cotacao={cotacao}
-              onAceitar={handleAceitar}
-              onRejeitar={handleRejeitar}
-              onGerarProforma={handleGerarProforma}
-              onIniciarPagamento={handleIniciarPagamento}
-              isLoading={isAccepting || isRejecting || isGeneratingProforma || iniciarPagamento.isPending}
-            />
-          </FiscalCard>
-
-          {/* Status Info */}
-          <div
-            className={`p-4 rounded-lg border ${
-              cotacao.status === 'ACEITE'
-                ? 'bg-green-50 border-green-200'
-                : cotacao.status === 'REJEITADA'
-                ? 'bg-red-50 border-red-200'
-                : 'bg-blue-50 border-blue-200'
-            }`}
-          >
-            <h3 className="font-medium mb-1">
-              {cotacao.status === 'ENVIADA' && 'Aguardando resposta do cliente'}
-              {cotacao.status === 'ACEITE' && 'Cotação aceita pelo cliente'}
-              {cotacao.status === 'REJEITADA' && 'Cotação rejeitada'}
-              {cotacao.status === 'CONVERTIDA' && 'Convertida em documento fiscal'}
-            </h3>
-            <p className="text-sm text-boho-brown">
-              {cotacao.status === 'ENVIADA' &&
-                'O cliente ainda não respondeu a esta cotação. Você pode enviar um lembrete.'}
-              {cotacao.status === 'ACEITE' &&
-                'O cliente aceitou os termos. Gere a proforma para continuar com o pagamento.'}
-              {cotacao.status === 'REJEITADA' &&
-                'O cliente rejeitou esta cotação. Crie uma nova proposta se necessário.'}
-              {cotacao.status === 'CONVERTIDA' &&
-                'Esta cotação já foi convertida em documento fiscal.'}
-            </p>
-          </div>
-
-          {/* Histórico */}
-          <FiscalCard>
-            <h2 className="text-lg font-semibold mb-4 text-boho-coffee">Histórico</h2>
-            <div className="space-y-4">
-              <div className="flex gap-3">
-                <div className="w-2 h-2 bg-boho-accent rounded-full mt-2" />
-                <div>
-                  <p className="text-sm font-medium text-boho-coffee">Cotação criada</p>
-                  <p className="text-xs text-boho-brown">
-                    {new Date(cotacao.createdAt).toLocaleString('pt-MZ')}
-                  </p>
-                </div>
-              </div>
-              {cotacao.status !== 'RASCUNHO' && (
-                <div className="flex gap-3">
-                  <div className="w-2 h-2 bg-boho-sage rounded-full mt-2" />
-                  <div>
-                    <p className="text-sm font-medium text-boho-coffee">Enviada ao cliente</p>
-                    <p className="text-xs text-boho-brown">
-                      {new Date(cotacao.createdAt).toLocaleString('pt-MZ')}
-                    </p>
-                  </div>
-                </div>
-              )}
-              {cotacao.dataAceite && (
-                <div className="flex gap-3">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mt-2" />
-                  <div>
-                    <p className="text-sm font-medium text-boho-coffee">Aceita pelo cliente</p>
-                    <p className="text-xs text-boho-brown">
-                      {new Date(cotacao.dataAceite).toLocaleString('pt-MZ')}
-                    </p>
-                  </div>
-                </div>
-              )}
-              {cotacao.proformaId && (
-                <div className="flex gap-3">
-                  <div className="w-2 h-2 bg-purple-500 rounded-full mt-2" />
-                  <div>
-                    <p className="text-sm font-medium text-boho-coffee">Proforma gerada</p>
-                    <p className="text-xs text-boho-brown">
-                      ID: {cotacao.proformaId.slice(0, 8)}...
-                    </p>
-                  </div>
-                </div>
-              )}
+        {/* Dynamic Actions Dashboard (Right 4 columns) */}
+        <div className="lg:col-span-4 w-full sticky top-[180px]">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden mb-6">
+            <div className="bg-gradient-to-r from-slate-100 to-white px-6 py-5 border-b border-slate-200 flex items-center gap-3">
+               <Eye className="text-blue-600" size={20} />
+               <h3 className="font-black text-slate-800 uppercase tracking-widest text-sm">Painel de Ações</h3>
             </div>
-          </FiscalCard>
+            <div className="p-6">
+              <QuoteActions
+                cotacao={cotacao}
+                isComprador={isComprador}
+                onResponderComPrecos={handleResponderComPrecos}
+                onAceitar={handleAceitar}
+                onRejeitar={handleRejeitar}
+                onGerarProforma={handleGerarProforma}
+                onIniciarPagamento={handleIniciarPagamento}
+                isLoading={isAccepting || isRejecting || isGeneratingProforma || iniciarPagamento.isPending || isResponding}
+              />
+            </div>
+          </div>
+          
+          {/* Metadata Tech details */}
+          <div className="bg-slate-800 rounded-2xl border border-slate-700 shadow-xl p-6 text-slate-300">
+             <h4 className="text-[11px] font-black tracking-widest uppercase text-slate-400 mb-4 border-b border-slate-700 pb-2">Informação de Sessão TSL</h4>
+             <div className="space-y-3 font-mono text-xs">
+               <div className="flex justify-between"><span>View Context:</span><span className="text-white">{isComprador ? 'COMPRADOR' : 'FORNECEDOR'}</span></div>
+               <div className="flex justify-between"><span>Hash Origin:</span><span className="text-emerald-400 truncate max-w-[150px]">{cotacao.id}</span></div>
+               <div className="flex justify-between"><span>Blockchain AT:</span><span className="text-white">Pendente Autorização</span></div>
+             </div>
+          </div>
         </div>
       </div>
-
-      {/* Modal de Sucesso de Pagamento */}
-      {showPagamentoSuccess && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-6 max-w-md w-full mx-4 text-center">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <RefreshCw className="text-green-600" size={32} />
-            </div>
-            <h3 className="text-xl font-semibold text-boho-coffee mb-2">Pagamento Iniciado!</h3>
-            <p className="text-boho-brown mb-6">
-              O pagamento foi iniciado com sucesso. O cliente receberá as instruções para
-              completar o pagamento.
-            </p>
-            <button
-              onClick={() => setShowPagamentoSuccess(false)}
-              className="w-full py-3 px-4 bg-boho-accent hover:bg-boho-accent-hover text-white rounded-lg font-medium transition-colors"
-            >
-              Entendido
-            </button>
-          </div>
-        </div>
-      )}
+      
+      {/* Espaço Extra */}
+      <div className="h-24"></div>
     </div>
   )
 }

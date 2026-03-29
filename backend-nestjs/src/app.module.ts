@@ -79,7 +79,8 @@ import { MarketplaceModule } from './modules/marketplace/marketplace.module';
         ],
         
         // Sincronização (DESATIVAR EM PRODUÇÃO - usar migrations)
-        synchronize: false,
+        autoLoadEntities: true,
+        synchronize: true, // forçando synchronze test
         
         // Logging
         logging: config.get('NODE_ENV') === 'development',

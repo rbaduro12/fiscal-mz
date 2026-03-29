@@ -30,6 +30,17 @@ function LoginPage() {
     }
   }
 
+  const handleQuickLogin = async (email: string, pass: string) => {
+    setFormData({ ...formData, email, password: pass })
+    setError('')
+    try {
+      await login(email, pass)
+      navigate({ to: '/dashboard' })
+    } catch (err: any) {
+      setError(err.message || 'Erro ao ligar na empresa.')
+    }
+  }
+
   return (
     <div className="min-h-screen flex bg-[#f8fafc]">
       {/* Lado Esquerdo - Branding */}
@@ -197,41 +208,43 @@ function LoginPage() {
             <div className="mt-6 p-4 bg-gray-50 rounded-xl border border-gray-100">
               <div className="flex items-center gap-2 mb-3">
                 <Shield className="w-4 h-4 text-gray-400" />
-                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Ambiente de Teste</span>
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Acesso Direto (B2B Test)</span>
               </div>
               <div className="space-y-2">
                 <button
                   type="button"
-                  onClick={() => setFormData({ email: 'admin@abc.co.mz', password: 'admin123', remember: false })}
-                  className="w-full flex items-center justify-between p-2.5 bg-white border border-gray-200 rounded-lg hover:border-[#1e3a5f] hover:shadow-sm transition-all group"
+                  onClick={() => handleQuickLogin('admin.maputo@construcoes.co.mz', 'Teste@123')}
+                  className="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors group"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <span className="text-xs font-bold text-blue-700">A</span>
-                    </div>
-                    <div className="text-left">
-                      <p className="text-sm font-medium text-gray-900">Admin ABC</p>
-                      <p className="text-xs text-gray-500">admin@abc.co.mz</p>
-                    </div>
+                  <div className="flex flex-col items-start">
+                    <span className="text-sm font-semibold text-gray-900 group-hover:text-blue-700">Comprador (Construções Maputo)</span>
+                    <span className="text-xs text-gray-500">admin.maputo@...</span>
                   </div>
-                  <span className="text-xs font-medium text-gray-400 group-hover:text-[#1e3a5f]">Usar →</span>
+                  <span className="text-xs font-medium bg-gray-100 px-2 py-1 rounded text-gray-600">Admin</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => setFormData({ email: 'vendedor@abc.co.mz', password: 'vendedor123', remember: false })}
-                  className="w-full flex items-center justify-between p-2.5 bg-white border border-gray-200 rounded-lg hover:border-green-500 hover:shadow-sm transition-all group"
+                  onClick={() => handleQuickLogin('admin@tecsul.co.mz', 'Teste@123')}
+                  className="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors group"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
-                      <span className="text-xs font-bold text-green-700">V</span>
-                    </div>
-                    <div className="text-left">
-                      <p className="text-sm font-medium text-gray-900">Vendedor ABC</p>
-                      <p className="text-xs text-gray-500">vendedor@abc.co.mz</p>
-                    </div>
+                  <div className="flex flex-col items-start">
+                    <span className="text-sm font-semibold text-gray-900 group-hover:text-blue-700">Fornecedor (Tecnologia Sul)</span>
+                    <span className="text-xs text-gray-500">admin@tecsul.co.mz</span>
                   </div>
-                  <span className="text-xs font-medium text-gray-400 group-hover:text-green-600">Usar →</span>
+                  <span className="text-xs font-medium bg-gray-100 px-2 py-1 rounded text-gray-600">Admin</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin('admin@abc.co.mz', 'admin123')}
+                  className="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors group"
+                >
+                  <div className="flex flex-col items-start">
+                    <span className="text-sm font-semibold text-gray-900 group-hover:text-blue-700">Fornecedor (ABC Comercial)</span>
+                    <span className="text-xs text-gray-500">admin@abc.co.mz</span>
+                  </div>
+                  <span className="text-xs font-medium bg-gray-100 px-2 py-1 rounded text-gray-600">Admin</span>
                 </button>
               </div>
             </div>

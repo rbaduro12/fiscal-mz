@@ -14,10 +14,10 @@ import { Route as StockRouteImport } from './routes/stock'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as RegisterRouteImport } from './routes/register'
-import { Route as QuotesRouteImport } from './routes/quotes'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PaymentsRouteImport } from './routes/payments'
+import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MyQuotesRouteImport } from './routes/my-quotes'
 import { Route as MyPaymentsRouteImport } from './routes/my-payments'
 import { Route as MyDocumentsRouteImport } from './routes/my-documents'
@@ -25,9 +25,12 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as FiscalRouteImport } from './routes/fiscal'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ClientsRouteImport } from './routes/clients'
+import { Route as ArmazemRouteImport } from './routes/armazem'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index'
 import { Route as QuotesNewRouteImport } from './routes/quotes/new'
 import { Route as QuotesQuoteIdRouteImport } from './routes/quotes/$quoteId'
+import { Route as MarketplaceEmpresaIdRouteImport } from './routes/marketplace.$empresaId'
 import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
 
 const ValidarRoute = ValidarRouteImport.update({
@@ -55,11 +58,6 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuotesRoute = QuotesRouteImport.update({
-  id: '/quotes',
-  path: '/quotes',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -73,6 +71,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const PaymentsRoute = PaymentsRouteImport.update({
   id: '/payments',
   path: '/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificacoesRoute = NotificacoesRouteImport.update({
+  id: '/notificacoes',
+  path: '/notificacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyQuotesRoute = MyQuotesRouteImport.update({
@@ -110,9 +113,19 @@ const ClientsRoute = ClientsRouteImport.update({
   path: '/clients',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArmazemRoute = ArmazemRouteImport.update({
+  id: '/armazem',
+  path: '/armazem',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceIndexRoute = MarketplaceIndexRouteImport.update({
+  id: '/marketplace/',
+  path: '/marketplace/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuotesNewRoute = QuotesNewRouteImport.update({
@@ -125,6 +138,11 @@ const QuotesQuoteIdRoute = QuotesQuoteIdRouteImport.update({
   path: '/$quoteId',
   getParentRoute: () => QuotesRoute,
 } as any)
+const MarketplaceEmpresaIdRoute = MarketplaceEmpresaIdRouteImport.update({
+  id: '/marketplace/$empresaId',
+  path: '/marketplace/$empresaId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminDashboardRoute = AdminDashboardRouteImport.update({
   id: '/admin/dashboard',
   path: '/admin/dashboard',
@@ -133,6 +151,7 @@ const AdminDashboardRoute = AdminDashboardRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/armazem': typeof ArmazemRoute
   '/clients': typeof ClientsRoute
   '/dashboard': typeof DashboardRoute
   '/fiscal': typeof FiscalRoute
@@ -140,21 +159,24 @@ export interface FileRoutesByFullPath {
   '/my-documents': typeof MyDocumentsRoute
   '/my-payments': typeof MyPaymentsRoute
   '/my-quotes': typeof MyQuotesRoute
+  '/notificacoes': typeof NotificacoesRoute
   '/payments': typeof PaymentsRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
-  '/quotes': typeof QuotesRouteWithChildren
   '/register': typeof RegisterRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/stock': typeof StockRoute
   '/validar': typeof ValidarRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/marketplace/$empresaId': typeof MarketplaceEmpresaIdRoute
   '/quotes/$quoteId': typeof QuotesQuoteIdRoute
   '/quotes/new': typeof QuotesNewRoute
+  '/marketplace/': typeof MarketplaceIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/armazem': typeof ArmazemRoute
   '/clients': typeof ClientsRoute
   '/dashboard': typeof DashboardRoute
   '/fiscal': typeof FiscalRoute
@@ -162,22 +184,25 @@ export interface FileRoutesByTo {
   '/my-documents': typeof MyDocumentsRoute
   '/my-payments': typeof MyPaymentsRoute
   '/my-quotes': typeof MyQuotesRoute
+  '/notificacoes': typeof NotificacoesRoute
   '/payments': typeof PaymentsRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
-  '/quotes': typeof QuotesRouteWithChildren
   '/register': typeof RegisterRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/stock': typeof StockRoute
   '/validar': typeof ValidarRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/marketplace/$empresaId': typeof MarketplaceEmpresaIdRoute
   '/quotes/$quoteId': typeof QuotesQuoteIdRoute
   '/quotes/new': typeof QuotesNewRoute
+  '/marketplace': typeof MarketplaceIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/armazem': typeof ArmazemRoute
   '/clients': typeof ClientsRoute
   '/dashboard': typeof DashboardRoute
   '/fiscal': typeof FiscalRoute
@@ -185,23 +210,26 @@ export interface FileRoutesById {
   '/my-documents': typeof MyDocumentsRoute
   '/my-payments': typeof MyPaymentsRoute
   '/my-quotes': typeof MyQuotesRoute
+  '/notificacoes': typeof NotificacoesRoute
   '/payments': typeof PaymentsRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
-  '/quotes': typeof QuotesRouteWithChildren
   '/register': typeof RegisterRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/stock': typeof StockRoute
   '/validar': typeof ValidarRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/marketplace/$empresaId': typeof MarketplaceEmpresaIdRoute
   '/quotes/$quoteId': typeof QuotesQuoteIdRoute
   '/quotes/new': typeof QuotesNewRoute
+  '/marketplace/': typeof MarketplaceIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/armazem'
     | '/clients'
     | '/dashboard'
     | '/fiscal'
@@ -209,21 +237,24 @@ export interface FileRouteTypes {
     | '/my-documents'
     | '/my-payments'
     | '/my-quotes'
+    | '/notificacoes'
     | '/payments'
     | '/products'
     | '/profile'
-    | '/quotes'
     | '/register'
     | '/reports'
     | '/settings'
     | '/stock'
     | '/validar'
     | '/admin/dashboard'
+    | '/marketplace/$empresaId'
     | '/quotes/$quoteId'
     | '/quotes/new'
+    | '/marketplace/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/armazem'
     | '/clients'
     | '/dashboard'
     | '/fiscal'
@@ -231,21 +262,24 @@ export interface FileRouteTypes {
     | '/my-documents'
     | '/my-payments'
     | '/my-quotes'
+    | '/notificacoes'
     | '/payments'
     | '/products'
     | '/profile'
-    | '/quotes'
     | '/register'
     | '/reports'
     | '/settings'
     | '/stock'
     | '/validar'
     | '/admin/dashboard'
+    | '/marketplace/$empresaId'
     | '/quotes/$quoteId'
     | '/quotes/new'
+    | '/marketplace'
   id:
     | '__root__'
     | '/'
+    | '/armazem'
     | '/clients'
     | '/dashboard'
     | '/fiscal'
@@ -253,22 +287,25 @@ export interface FileRouteTypes {
     | '/my-documents'
     | '/my-payments'
     | '/my-quotes'
+    | '/notificacoes'
     | '/payments'
     | '/products'
     | '/profile'
-    | '/quotes'
     | '/register'
     | '/reports'
     | '/settings'
     | '/stock'
     | '/validar'
     | '/admin/dashboard'
+    | '/marketplace/$empresaId'
     | '/quotes/$quoteId'
     | '/quotes/new'
+    | '/marketplace/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArmazemRoute: typeof ArmazemRoute
   ClientsRoute: typeof ClientsRoute
   DashboardRoute: typeof DashboardRoute
   FiscalRoute: typeof FiscalRoute
@@ -276,16 +313,18 @@ export interface RootRouteChildren {
   MyDocumentsRoute: typeof MyDocumentsRoute
   MyPaymentsRoute: typeof MyPaymentsRoute
   MyQuotesRoute: typeof MyQuotesRoute
+  NotificacoesRoute: typeof NotificacoesRoute
   PaymentsRoute: typeof PaymentsRoute
   ProductsRoute: typeof ProductsRoute
   ProfileRoute: typeof ProfileRoute
-  QuotesRoute: typeof QuotesRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   ReportsRoute: typeof ReportsRoute
   SettingsRoute: typeof SettingsRoute
   StockRoute: typeof StockRoute
   ValidarRoute: typeof ValidarRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
+  MarketplaceEmpresaIdRoute: typeof MarketplaceEmpresaIdRoute
+  MarketplaceIndexRoute: typeof MarketplaceIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -325,13 +364,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quotes': {
-      id: '/quotes'
-      path: '/quotes'
-      fullPath: '/quotes'
-      preLoaderRoute: typeof QuotesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -351,6 +383,13 @@ declare module '@tanstack/react-router' {
       path: '/payments'
       fullPath: '/payments'
       preLoaderRoute: typeof PaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notificacoes': {
+      id: '/notificacoes'
+      path: '/notificacoes'
+      fullPath: '/notificacoes'
+      preLoaderRoute: typeof NotificacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-quotes': {
@@ -402,11 +441,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/armazem': {
+      id: '/armazem'
+      path: '/armazem'
+      fullPath: '/armazem'
+      preLoaderRoute: typeof ArmazemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace/': {
+      id: '/marketplace/'
+      path: '/marketplace'
+      fullPath: '/marketplace/'
+      preLoaderRoute: typeof MarketplaceIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quotes/new': {
@@ -423,6 +476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuotesQuoteIdRouteImport
       parentRoute: typeof QuotesRoute
     }
+    '/marketplace/$empresaId': {
+      id: '/marketplace/$empresaId'
+      path: '/marketplace/$empresaId'
+      fullPath: '/marketplace/$empresaId'
+      preLoaderRoute: typeof MarketplaceEmpresaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/dashboard': {
       id: '/admin/dashboard'
       path: '/admin/dashboard'
@@ -433,21 +493,9 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface QuotesRouteChildren {
-  QuotesQuoteIdRoute: typeof QuotesQuoteIdRoute
-  QuotesNewRoute: typeof QuotesNewRoute
-}
-
-const QuotesRouteChildren: QuotesRouteChildren = {
-  QuotesQuoteIdRoute: QuotesQuoteIdRoute,
-  QuotesNewRoute: QuotesNewRoute,
-}
-
-const QuotesRouteWithChildren =
-  QuotesRoute._addFileChildren(QuotesRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArmazemRoute: ArmazemRoute,
   ClientsRoute: ClientsRoute,
   DashboardRoute: DashboardRoute,
   FiscalRoute: FiscalRoute,
@@ -455,16 +503,18 @@ const rootRouteChildren: RootRouteChildren = {
   MyDocumentsRoute: MyDocumentsRoute,
   MyPaymentsRoute: MyPaymentsRoute,
   MyQuotesRoute: MyQuotesRoute,
+  NotificacoesRoute: NotificacoesRoute,
   PaymentsRoute: PaymentsRoute,
   ProductsRoute: ProductsRoute,
   ProfileRoute: ProfileRoute,
-  QuotesRoute: QuotesRouteWithChildren,
   RegisterRoute: RegisterRoute,
   ReportsRoute: ReportsRoute,
   SettingsRoute: SettingsRoute,
   StockRoute: StockRoute,
   ValidarRoute: ValidarRoute,
   AdminDashboardRoute: AdminDashboardRoute,
+  MarketplaceEmpresaIdRoute: MarketplaceEmpresaIdRoute,
+  MarketplaceIndexRoute: MarketplaceIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,8 @@
-import { Controller, Get, Post, Param, Query } from '@nestjs/common';
+import { Controller, Get, Post, Param, Query, UseGuards, Req } from '@nestjs/common';
+import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { NotificacoesService } from '../services/notificacoes.service';
 
+@UseGuards(JwtAuthGuard)
 @Controller('notificacoes')
 export class NotificacoesController {
   constructor(private readonly service: NotificacoesService) {}
@@ -13,6 +15,12 @@ export class NotificacoesController {
   @Get('nao-lidas')
   findNaoLidas(@Query('empresaId') empresaId: string) {
     return this.service.findNaoLidas(empresaId);
+  }
+
+  @Post('marcar-todas-lidas')
+  marcarTodasComoLidas(@Req() req: any) {
+    const empresaId = req.user.empresaId;
+    return this.service.marcarTodasComoLidas(empresaId);
   }
 
   @Post(':id/lida')

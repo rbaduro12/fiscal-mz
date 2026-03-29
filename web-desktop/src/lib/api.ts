@@ -254,7 +254,7 @@ export const documentosService = {
     metodo: 'CASH' | 'MPESA' | 'EMOLA' | 'BIM' | 'CARTAO'
     valorPago: number
   }) => {
-    const { data } = await api.post(`/cotacoes/${id}/aceitar`, dadosPagamento)
+    const { data } = await api.post(`/workflow/cotacoes/${id}/aceitar`, dadosPagamento)
     return data
   },
   
@@ -273,7 +273,7 @@ export const documentosService = {
     valorPago: number
     referenciaMpesa?: string
   }) => {
-    const { data } = await api.post(`/proformas/${proformaId}/pagar`, dadosPagamento)
+    const { data } = await api.post(`/workflow/proformas/${proformaId}/pagar`, dadosPagamento)
     return data
   },
 }
@@ -372,4 +372,38 @@ export const downloadBlob = async (url: string, filename: string, type = 'applic
   document.body.removeChild(link)
   
   window.URL.revokeObjectURL(downloadUrl)
+}
+
+// === MARKETPLACE (ECOSSISTEMA B2B) SERVICE ===
+export const marketplaceService = {
+  // Listar categorias disponíveis no marketplace
+  listarCategorias: async () => {
+    const { data } = await api.get('/marketplace/categorias')
+    return data
+  },
+
+  // Listar fornecedores públicos na rede B2B
+  listarEmpresas: async (params?: { categoria?: string; search?: string }) => {
+    const { data } = await api.get('/marketplace/empresas', { params })
+    return data
+  },
+
+  // Obter catálogo de produtos de um fornecedor público
+  obterCatalogo: async (empresaId: string, params?: { search?: string }) => {
+    const { data } = await api.get(`/marketplace/empresas/${empresaId}/catalogo`, { params })
+    return data
+  },
+
+  // Submeter Pedido de Cotação a um fornecedor
+  solicitarCotacao: async (solicitacaoData: {
+    fornecedorId: string
+    itens: Array<{
+      artigoId: string
+      quantidade: number
+    }>
+    observacoes?: string
+  }) => {
+    const { data } = await api.post('/cotacoes/solicitar', solicitacaoData)
+    return data
+  }
 }

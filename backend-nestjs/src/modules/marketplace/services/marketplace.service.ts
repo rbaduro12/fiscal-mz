@@ -46,7 +46,7 @@ export class MarketplaceService {
   /**
    * Retorna o catálogo ativo de uma empresa
    */
-  async obterCatalogo(empresaId: string): Promise<Artigo[]> {
+  async obterCatalogo(empresaId: string): Promise<{ empresa: any, artigos: Artigo[] }> {
     this.logger.log(`Obtendo catálogo ativo da empresa ${empresaId}`);
     
     // Validar se Empresa existe e é Publica
@@ -58,7 +58,7 @@ export class MarketplaceService {
       throw new NotFoundException('Empresa não encontrada ou não visível no marketplace.');
     }
 
-    return this.artigoRepo.find({
+    const artigos = await this.artigoRepo.find({
       where: {
         empresaId: empresa.id,
         publicoEmMarketplace: true,
@@ -77,6 +77,18 @@ export class MarketplaceService {
         descricao: 'ASC'
       }
     });
+
+    return {
+      empresa: {
+        id: empresa.id,
+        nomeFiscal: empresa.nomeFiscal,
+        nuit: empresa.nuit,
+        cidade: empresa.cidade,
+        categoriaMarketplace: empresa.categoriaMarketplace,
+        descricaoCurta: empresa.descricaoCurta,
+      },
+      artigos
+    };
   }
 
   /**
